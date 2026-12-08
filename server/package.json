@@ -1,0 +1,31 @@
+{
+  "name": "@job-bunny/server",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "build": "tsc -p tsconfig.json",
+    "mcp": "tsx src/mcp/stdio.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "latest",
+    "@hono/node-server": "latest",
+    "@modelcontextprotocol/sdk": "latest",
+    "better-sqlite3": "latest",
+    "croner": "latest",
+    "dotenv": "latest",
+    "hono": "latest",
+    "pino": "latest",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "latest",
+    "@types/node": "latest",
+    "tsx": "latest",
+    "typescript": "latest",
+    "vitest": "latest"
+  }
+}
