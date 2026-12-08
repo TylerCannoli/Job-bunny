@@ -37,8 +37,8 @@ These are from demo mode, so the listings are labelled sample data and the score
 Requires Node.js 20 or newer.
 
 ```bash
-git clone https://github.com/TylerCannoli/job-bunny.git
-cd job-bunny
+git clone https://github.com/TylerCannoli/Job-bunny.git
+cd Job-bunny
 npm install
 JOB_BUNNY_FIXTURE=1 npm run dev
 ```
