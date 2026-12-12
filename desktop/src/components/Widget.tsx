@@ -11,6 +11,15 @@ interface Bubble {
 
 const IDLE_TO_SLEEP_MS = 5 * 60_000;
 
+// GET /api/greeting also records the visit, so it must run once per page load. React StrictMode
+// runs effects twice in development; without this the second call always sees a visit from a
+// few milliseconds earlier and Bunny can only ever say a "same day" line.
+let greetingRequest: Promise<Greeting> | null = null;
+const fetchGreetingOnce = () => (greetingRequest ??= api.greeting().catch((e) => {
+  greetingRequest = null; // allow a retry after a failure (e.g. server not started yet)
+  throw e;
+}));
+
 export function Widget() {
   const [state, setState] = useState<BunnyState>("idle");
   const [bubble, setBubble] = useState<Bubble | null>(null);
@@ -31,8 +40,7 @@ export function Widget() {
   // Greeting on launch
   useEffect(() => {
     let cancelled = false;
-    api
-      .greeting()
+    fetchGreetingOnce()
       .then((g: Greeting) => {
         if (cancelled) return;
         setOffline(false);
