@@ -9,5 +9,6 @@ const { tools } = await c.listTools();
 console.log("tools:", tools.length, tools.map(x => x.name).join(", "));
 const r = await c.callTool({ name: "list_jobs", arguments: {} });
 const txt = r.content?.[0]?.text ?? "";
-console.log("list_jobs returned", txt.length, "chars; first 300:\n", txt.slice(0, 300));
+let n = "?"; try { n = JSON.parse(txt).length; } catch {}
+console.log("list_jobs returned", n, "jobs; first 300 chars:\n", txt.slice(0, 300));
 await c.close();

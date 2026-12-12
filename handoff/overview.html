@@ -128,7 +128,7 @@ footer{color:var(--mut);font-size:12.5px;padding-top:18px}
     <button aria-pressed="true" data-f="all">All</button>
     <button aria-pressed="false" data-f="fact">Verified</button>
     <button aria-pressed="false" data-f="unver">Built, unverified</button>
-    <button aria-pressed="false" data-f="plan">Planned</button>
+    <button aria-pressed="false" data-f="plan">Planned / not built</button>
   </div>
   <table id="status-table">
     <thead><tr><th scope="col">Capability</th><th scope="col">Label</th><th scope="col">Evidence or note</th></tr></thead>
@@ -154,7 +154,8 @@ footer{color:var(--mut);font-size:12.5px;padding-top:18px}
     <label><input type="checkbox" data-k="node"> Install Node.js 20 or newer, then <code>git clone https://github.com/TylerCannoli/job-bunny</code></label>
     <label><input type="checkbox" data-k="install"> Run <code>npm install</code>. If better-sqlite3 fails, see the Troubleshooting section in the guide.</label>
     <label><input type="checkbox" data-k="test"> Run <code>npm test</code> and expect <b>20 passed</b></label>
-    <label><input type="checkbox" data-k="run"> Start demo mode with <code>JOB_BUNNY_FIXTURE=1 npm run dev</code></label>
+    <label><input type="checkbox" data-k="pages"> In a second terminal, start the sample career pages: <code>python3 handoff/tools/sample-career-pages.py 8099</code></label>
+    <label><input type="checkbox" data-k="run"> Start demo mode: <code>JOB_BUNNY_FIXTURE=1 JOB_BUNNY_FIXTURE_BASE=http://127.0.0.1:8099/jobs npm run dev</code></label>
     <label><input type="checkbox" data-k="widget"> Open <code>localhost:1420/#/widget</code>. Bunny greets you as a new human.</label>
     <label><input type="checkbox" data-k="search"> Ask "Find me 10 remote AI engineer jobs" and open the dashboard</label>
     <label><input type="checkbox" data-k="draft"> Open a job, draft a cover letter, edit it, and approve it</label>
@@ -173,6 +174,7 @@ footer{color:var(--mut);font-size:12.5px;padding-top:18px}
     <li><span class="pill p-plan">Suggested</span> Show "search finished" inside the chat panel too. Today it only appears after you close the chat.</li>
     <li><span class="pill p-plan">Suggested</span> Pin dependency versions instead of <code>"latest"</code> so installs are repeatable.</li>
   </ol>
+  <p class="muted" style="font-size:13.5px">Recent changes: the time-away greeting fix (commits <code>84b49d6</code> and <code>8b7496c</code>). The full history is in <a href="changelog.md">changelog.md</a>, and before/after evidence is in <a href="test-report.md">test-report.md</a>.</p>
 </section>
 
 <section id="formats">
@@ -218,7 +220,7 @@ var R=[
  ['Search pipeline (7 steps)','fact','Full run in demo mode with sample listings: 8 of 10 requested saved (1 duplicate and 1 dead link removed).'],
  ['Dedupe across runs','fact','A repeat search saved 1 new job and re-saved none of the earlier 8 (Workflow B in the test report).'],
  ['Link verification','fact','The sample dead link was dropped in both runs. Unit tests cover live, 404 and unreachable links.'],
- ['Time-away greeting','fact','Was broken in dev mode and fixed on this branch. The regression test fails before the fix and passes after (Workflow A).'],
+ ['Time-away greeting','fact','Was broken in dev mode and fixed on this branch. The regression test fails before the fix and passes after (Workflow A in the test report).'],
  ['Chat commands','fact','"Find me 10 remote AI engineer jobs" started a search through a code-matched command, with no model call.'],
  ['Application drafting guardrails','fact','An empty profile gave [NEEDS INFO] instead of a draft. Edit, then approve, worked in the UI.'],
  ['Pipeline tracking (saved / applied)','fact','"Mark applied" moved the job to the Applied tab.'],
@@ -231,12 +233,12 @@ var R=[
  ['Daily scheduled search','unver','Turning the schedule on and off is covered by an API test. A run actually firing at its scheduled time was not observed.'],
  ['Résumé import from PDF','plan','Roadmap item. Today you paste plain text.'],
  ['Final mascot artwork','plan','Roadmap item. Today Bunny is an SVG drawing.'],
- ['Voice','plan','Not built.'],
- ['Claude Duet messaging','plan','Not supported: no public API was found. Bunny says so in chat. See docs/DUET.md.']
+ ['Voice','none','Not built and not on the roadmap.'],
+ ['Claude Duet messaging','none','Not supported: no public API was found. Bunny says so in chat. See docs/DUET.md.']
 ];
-var L={fact:['p-fact','Verified'],unver:['p-unver','Built, unverified'],plan:['p-plan','Planned / not built']};
+var L={fact:['p-fact','Verified'],unver:['p-unver','Built, unverified'],plan:['p-plan','Planned'],none:['p-plan','Not built']};
 var tb=document.querySelector('#status-table tbody');
-function render(f){tb.innerHTML='';var n=0;R.forEach(function(r){if(f!=='all'&&r[1]!==f)return;n++;var tr=document.createElement('tr');
+function render(f){tb.innerHTML='';var n=0;R.forEach(function(r){if(f!=='all'&&r[1]!==f&&!(f==='plan'&&r[1]==='none'))return;n++;var tr=document.createElement('tr');
  tr.innerHTML='<td>'+r[0]+'</td><td><span class="pill '+L[r[1]][0]+'">'+L[r[1]][1]+'</span></td><td class="muted">'+r[2]+'</td>';tb.appendChild(tr)});
  document.getElementById('status-count').textContent='· showing '+n+' of '+R.length}
 [].forEach.call(document.querySelectorAll('.filters button'),function(b){b.addEventListener('click',function(){[].forEach.call(document.querySelectorAll('.filters button'),function(x){x.setAttribute('aria-pressed',String(x===b))});render(b.dataset.f)})});

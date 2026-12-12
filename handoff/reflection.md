@@ -4,7 +4,7 @@
 
 The next person is a classmate or developer who wants to run Job Bunny for their own job search and help take it from demo mode to live. They need three things: a quick way to see what it is, steps that work the first time, and an honest line between "tested" and "written but never run."
 
-I tried eight tools and used six. Playwright was the most useful. It drove the real app as a first-time user, so every screenshot and recording is authentic. Remotion turned those recordings into the video. FFmpeg, the MCP SDK client, headless Chrome PDF export and the diagram-design skill's rules filled the gaps. Paper Reel didn't fit because it needs macOS and doesn't use real footage.
+I investigated seven tools and used six. Playwright was the most useful. It drove the real app as a first-time user, so every screenshot and recording is authentic. Remotion turned those recordings into the video. FFmpeg, the MCP SDK client, headless Chrome PDF export and the diagram-design skill's rules filled the gaps. Paper Reel didn't fit because it needs macOS and doesn't use real footage.
 
 Comparing formats: the text summary was fastest for "has it been run live?", the infographic was fastest for "which steps cost money?", and only the interactive overview answered "how do I try it?" Writing the text first made the visuals faster, because it had already settled what was true.
 

@@ -160,7 +160,7 @@ const Dash = () => (
     <Clip at={11.2} from={19.0} len={2.8} origin="30% 20%" />
     <Caption from={0} dur={s(3)} y={870} text="A short list: scored, with every link checked." />
     <Caption from={s(3)} dur={s(3.2)} y={870} text="Empty profile? Bunny won't invent a cover letter." sub="He marks gaps as [NEEDS INFO] instead." />
-    <Caption from={s(6.2)} dur={s(5)} y={870} text="Drafts grounded in your profile. You edit, you approve." sub="Nothing is ever submitted for you." />
+    <Caption from={s(6.2)} dur={s(5)} y={870} text="Drafts from your profile. You edit, you approve." sub="Demo mode shows placeholder text. Nothing is ever submitted for you." />
     <Caption from={s(11.2)} dur={s(2.8)} y={870} text="Then track what you applied to." />
   </AbsoluteFill>
 );
@@ -174,7 +174,7 @@ const Result = () => {
     <AbsoluteFill style={{ background: C.bg, fontFamily: FONT, padding: "120px 160px" }}>
       <div style={{ opacity: 1 - endO }}>
         <div style={{ color: C.cyan, fontSize: 30, fontWeight: 700, letterSpacing: 6 }}>THE RESULT</div>
-        <div style={{ color: C.txt, fontSize: 80, fontWeight: 800, letterSpacing: -2, marginTop: 14, lineHeight: 1.05 }}>Fewer tabs. Dead links dropped.<br />Drafts that stick to your profile.</div>
+        <div style={{ color: C.txt, fontSize: 80, fontWeight: 800, letterSpacing: -2, marginTop: 14, lineHeight: 1.05 }}>One short, checked list.<br />Drafts that stick to your profile.</div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 22, marginTop: 70 }}>
           {chips.map(([t, c], i) => {
             const p = spring({ frame: f - s(1.5 + i * 0.6), fps, config: { damping: 15 } });

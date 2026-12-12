@@ -1,9 +1,9 @@
 # Tool log
 
 Requirement: investigate at least three skills, extensions or integrations and successfully use at least two.
-**Result: 8 investigated, 6 used successfully, 2 investigated but not used.**
+**Result: 7 investigated, 6 used successfully, 1 investigated but not used (Paper Reel). The X posts listed in row 8 could not be opened, so they are not counted.**
 
-The AI doing the work was **Claude (Opus 5.5) in the Claude app**, with a cloud Linux workspace, attached to the GitHub repository. The "human correction" column records what had to be changed after the first attempt. Most of these corrections came out of a review step (looking at the output), not from the tool reporting an error.
+The AI doing the work was **Claude (Opus 5.5) in the Claude app**, with a cloud Linux workspace, attached to the GitHub repository. The "correction" column records what had to be changed after the first attempt. These corrections were made by the AI during its own review passes, not by Tyler. **Tyler: add at least one correction you make yourself** (for example, something you change after following the guide) in the row below.
 
 | # | Tool and source | Version | Installed or enabled | Task and output evidence | Correction needed | How useful |
 |---|---|---|---|---|---|---|
@@ -15,6 +15,8 @@ The AI doing the work was **Claude (Opus 5.5) in the Claude app**, with a cloud 
 | 6 | **Headless Chrome print-to-PDF** | Chrome 158 | Already installed | Produced `guide.pdf` from `guide.html`. | The first PDF was 18 pages with half-empty pages, because screenshots couldn't break across pages. Added print CSS to cap image height, which brought it to 14 pages. | **Medium.** |
 | 7 | **Paper Reel** skill, github.com/haiderfarooq3/paper-reel | main (cloned Dec 12, 2026) | Cloned and read the README. **Not used.** | Checked whether it could make Part 3. | Not compatible here: it needs macOS, Homebrew, Kokoro TTS and whisper.cpp model downloads, and it produces a 9:16 cut-paper reel without real footage. The assignment needs real screenshots or recordings, so Remotion was the better fit. | **Not used.** Worth trying on a Mac for a vertical social clip later. |
 | 8 | **X posts** (video editor skillset, explainer inspiration) linked in the handout | n/a | Not opened | Not reviewed. X requires a signed-in session, and this workspace can't reach x.com. | n/a | **Not reviewed.** Tyler can open them in his own browser if wanted. |
+
+| — | **Tyler's own correction** | | | [What you checked yourself and what you changed] | [The correction] | |
 
 Existing project tools that were also run: **Vitest 5.1.2** (`npm test`, 20/20) and **TypeScript `tsc --noEmit`** for the frontend after the fix.
 

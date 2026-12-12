@@ -2,7 +2,7 @@
 
 Run this whenever you merge work or before a demo. It takes about 5 minutes.
 
-## 1. Collect the evidence (copy and paste)
+## 1. Collect the evidence (copy and paste; macOS/Linux or Git Bash on Windows)
 
 ```bash
 # commits since the last changelog update (change the date or tag)

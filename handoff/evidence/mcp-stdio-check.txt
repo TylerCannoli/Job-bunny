@@ -1,5 +1,5 @@
 tools: 10 search_jobs, list_jobs, get_job_details, save_job, dismiss_job, prepare_application, get_application_status, get_search_history, update_job_preferences, get_job_preferences
-list_jobs returned 5023 chars; first 300:
+list_jobs returned 9 jobs; first 300 chars:
  [
   {
     "id": "62dbfd70-6ae7-4a2f-9a8a-b0769239c412",

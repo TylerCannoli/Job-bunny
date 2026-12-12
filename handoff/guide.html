@@ -119,7 +119,7 @@ git checkout handoff/beyond-the-build</pre>
 <pre>JOB_BUNNY_FIXTURE=1 JOB_BUNNY_FIXTURE_BASE=http://127.0.0.1:8099/jobs npm run dev</pre>
 <p><b>Windows PowerShell:</b> run <code>$env:JOB_BUNNY_FIXTURE="1"; $env:JOB_BUNNY_FIXTURE_BASE="http://127.0.0.1:8099/jobs"; npm run dev:server</code> in one terminal and <code>npm run dev:desktop</code> in another.</p>
 <div class="expect"><b>Expect:</b> a log line ending <code>Job Bunny server up (NO API KEY — running in mock AI mode)</code>, then <code>VITE … ready</code> with <code>Local: http://localhost:1420/</code>.</div>
-<p class="note"><b>Want a clean slate?</b> Your data lives in <code>~/.job-bunny/job-bunny.db</code>. To try the guide with an empty database, add <code>JOB_BUNNY_DATA_DIR=./demo-data</code> to the start command.</p></li>
+<p class="note"><b>Want a clean slate?</b> Your data lives in <code>~/.job-bunny/job-bunny.db</code>. To try the guide with an empty database, add <code>JOB_BUNNY_DATA_DIR="$PWD/demo-data"</code> to the start command. Use the full path: the server runs from <code>server/</code>, so a relative path would end up there.</p></li>
 </ol>
 
 <h2 id="meet">3. Meet Bunny and ask for jobs</h2>
@@ -149,7 +149,7 @@ git checkout handoff/beyond-the-build</pre>
 <li><b>✓ link verified</b>: Bunny confirmed the application link loads.</li>
 <li><b>Apply ↗</b> opens the posting. <b>Save</b>, <b>Applied</b> and <b>Dismiss</b> move the job between tabs.</li>
 </ol>
-<div class="expect"><b>Expect:</b> <b>New jobs (8)</b>, every title ending "(Sample)", and a "link verified" mark on each one. Use the <b>Best match</b> menu to sort by salary or recency.</div></li>
+<div class="expect"><b>Expect:</b> <b>New jobs (8)</b>, every title marked "(Sample)", and a "link verified" mark on each one. Use the <b>Best match</b> menu to sort by salary or recency.</div></li>
 <li><b>Open a job.</b> Click the title <b>Forward Deployed Engineer (Sample)</b>.
 <figure><img src="screenshots/06-job-detail.png" alt="Job detail page with Why Bunny recommended this, requirements, description and Application assistance"><figcaption>Screenshot 6. Job detail: why Bunny picked it, the requirements, the full description, and application tools at the bottom.</figcaption></figure></li>
 </ol>
@@ -176,7 +176,7 @@ git checkout handoff/beyond-the-build</pre>
 <li><b>See your pipeline.</b> Click <b>Applied</b> in the sidebar.
 <figure><img src="screenshots/11-applied-tab.png" alt="Applied tab listing the Forward Deployed Engineer sample job"><figcaption>Screenshot 11. The job has moved from New jobs to Applied. The Saved and Dismissed / rejected tabs work the same way.</figcaption></figure></li>
 <li><b>Check what Bunny did.</b> Click <b>AI activity</b>.
-<figure><img src="screenshots/12-activity-log.png" alt="Activity log listing orchestrator, collector, worker, verifier and drafter steps"><figcaption>Screenshot 12. Every step of the search, newest first. Read it bottom-up: plan (orchestrator), fetch (collectors), normalise (workers), verify links ("8 verified, 1 dropped"), evaluate, persist, then your two drafts. The two "fetch failed" lines are live job boards that couldn't be reached from the test machine. The search carried on with the sample source.</figcaption></figure></li>
+<figure><img src="screenshots/12-activity-log.png" alt="Activity log listing orchestrator, collector, worker, verifier and drafter steps"><figcaption>Screenshot 12. Every step of the search, newest first. Read it bottom-up: plan (orchestrator), fetch (collectors), normalise (workers), verify links ("8 verified, 1 dropped"), evaluate, persist, then the drafter writing your cover letter. The first, empty-profile draft isn't listed, because Bunny answered it without calling a model. The two "fetch failed" lines are live job boards that couldn't be reached from the test machine. The search carried on with the sample source.</figcaption></figure></li>
 <li><b>Check cost and history.</b> Click <b>Search history</b>.
 <figure><img src="screenshots/13-search-history.png" alt="Search history table showing one completed run with 9 new found, 8 saved, tokens and $0.000 cost"><figcaption>Screenshot 13. One row per search: what was asked, how many new jobs were found and saved, tokens used, and estimated cost. Demo runs always cost $0.</figcaption></figure></li>
 </ol>
@@ -198,9 +198,9 @@ git checkout handoff/beyond-the-build</pre>
 <tr><td><code>npm install</code> fails on <b>better-sqlite3</b> with <code>403 … node-v…-headers.tar.gz</code></td><td>Your network blocks nodejs.org, so node-gyp can't download Node headers. Point it at the headers that ship with Node: <code>npm_config_nodedir="$(dirname "$(dirname "$(which node)")")" npm install</code>. That path should contain <code>include/node</code>. This fixed the install during testing.</td></tr>
 <tr><td>Bunny says <i>"I can't reach my brain (the local server)"</i></td><td>The backend on port 4747 isn't running. Start it with <code>npm run dev:server</code> (with the same demo variables) and reload the page.</td></tr>
 <tr><td><code>Port 1420 is already in use</code></td><td>Another Vite app is running. Stop it. Job Bunny's UI must use 1420.</td></tr>
-<tr><td>A search finishes with <i>"nothing new passed verification"</i> or 0 jobs</td><td>Either (a) you already saw those sample jobs, because Bunny dedupes against history (start fresh with <code>JOB_BUNNY_DATA_DIR=./demo-data2</code>), or (b) the sample links couldn't be checked. Make sure the helper from step 2.4 is running and <code>JOB_BUNNY_FIXTURE_BASE</code> points to it.</td></tr>
+<tr><td>A search finishes with <i>"nothing new passed verification"</i> or 0 jobs</td><td>Either (a) you already saw those sample jobs, because Bunny dedupes against history (start fresh with <code>JOB_BUNNY_DATA_DIR="$PWD/demo-data2"</code>), or (b) the sample links couldn't be checked. Make sure the helper from step 2.4 is running and <code>JOB_BUNNY_FIXTURE_BASE</code> points to it.</td></tr>
 <tr><td><i>"A search is already running"</i></td><td>Only one search runs at a time. Wait, or click <b>Cancel</b> under the search button in the dashboard. A run interrupted by a restart is marked failed automatically.</td></tr>
-<tr><td>The irrelevant <i>Senior Accountant (Sample)</i> job is ranked #1</td><td>Expected in demo mode, where scores follow list position. A real API key is needed for meaningful scores and screening.</td></tr>
+<tr><td>The <i>Senior Accountant (Sample — irrelevant)</i> job is ranked #1</td><td>Expected in demo mode, where scores follow list position. A real API key is needed for meaningful scores and screening.</td></tr>
 <tr><td>The greeting is always <i>"Back already?"</i> even after days away</td><td>That was a bug in older versions (v0.1 before Dec 12, 2026). Use the <code>handoff/beyond-the-build</code> branch or later.</td></tr>
 <tr><td>Bunny keeps bouncing or glowing and it's distracting</td><td>Settings &amp; integrations → <b>Reduce motion</b>. He also follows your operating system's reduced-motion setting.</td></tr>
 </table>
@@ -210,7 +210,7 @@ git checkout handoff/beyond-the-build</pre>
 <p><b>Can I use Bunny from Claude Desktop or Claude Code?</b> Yes. Add the JSON line shown under Settings → Claude / MCP integration. A test MCP client listed all 10 tools, and they read the same database as the app.</p>
 <p><b>Can Bunny talk to Claude Duet?</b> No. No public API for messaging Duet was found, and Bunny says so if you ask. See <code>docs/DUET.md</code>.</p>
 
-<p class="src" style="margin-top:36px">How this guide was checked: every step was carried out in order against the running app on a fresh database. Screenshots were captured with Playwright browser automation. Validation used the sample-pages helper. The shorter README command (<code>JOB_BUNNY_FIXTURE=1 npm run dev</code>, with sample links on example.com) could not be validated from the test machine. The sample profile uses made-up data.</p>
+<p class="src" style="margin-top:36px">How this guide was checked: an AI agent (Claude) carried out every step in order against the running app on a fresh database, using Playwright browser automation, which also captured the screenshots. <b>Personal check by Tyler: [date, OS, and anything that differed. Fill this in after running steps 2–6 yourself.]</b> Validation used the sample-pages helper. The shorter README command (<code>JOB_BUNNY_FIXTURE=1 npm run dev</code>, with sample links on example.com) could not be validated from the test machine. The sample profile uses made-up data.</p>
 </div>
 </body>
 </html>
