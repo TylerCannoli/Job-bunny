@@ -74,4 +74,4 @@ card(1060,620,490,250,"Verified vs not yet",[(GRN,"20/20 tests pass (Vitest)"),(
 a(f'<text x="60" y="930" fill="{MUT}" font-size="14">Source: github.com/TylerCannoli/job-bunny (branch handoff/beyond-the-build), checked against server/src/ai/orchestrator.ts, config.ts, verify.ts, applications.ts. Demo-mode evidence: Dec 12, 2026.</text>')
 a(f'<text x="60" y="956" fill="{MUT}" font-size="14">Cost per real search is an unmeasured estimate ($0.40–$1.00), so it is not shown as a fact here.</text>')
 a('</svg>')
-open('/home/claude/out/infographic.svg','w').write("\n".join(o))
+open(__import__('pathlib').Path(__file__).resolve().parent.parent / 'infographic.svg','w').write("\n".join(o))

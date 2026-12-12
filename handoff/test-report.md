@@ -178,7 +178,7 @@ Same database, same seeded timestamp offset, same browser settings and same scri
 python3 handoff/tools/sample-career-pages.py 8099
 # terminal 2: app in demo mode with a throwaway database
 JOB_BUNNY_FIXTURE=1 JOB_BUNNY_FIXTURE_BASE=http://127.0.0.1:8099/jobs JOB_BUNNY_DATA_DIR=./demo-data npm run dev
-# terminal 3: regression test (needs Python Playwright; set the Chrome path inside the script if needed)
+# terminal 3: regression test (pip install playwright && playwright install chromium; or set CHROME=/path/to/chrome)
 python3 handoff/tests/e2e_greeting_regression.py ./demo-data/job-bunny.db greeting.png
 npm test
 ```

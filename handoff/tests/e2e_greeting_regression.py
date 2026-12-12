@@ -12,6 +12,9 @@ Exit code 0 = pass, 1 = fail. Requires the dev server + UI to be running.
 """
 import asyncio, sqlite3, sys, datetime as dt
 from playwright.async_api import async_playwright
+import os
+# Uses Playwright's bundled Chromium unless CHROME points to a browser binary.
+LAUNCH = {'executable_path': os.environ['CHROME'], 'args': ['--no-sandbox']} if os.environ.get('CHROME') else {}
 
 WEEK_LINES = ["Long time no see! I've been busy.", "A whole week! I've been holding down the fort.",
               "There you are. I kept the lights on and the listings warm."]
@@ -32,7 +35,7 @@ async def main():
     seeded = seed_last_visit(10)
     calls = []
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+        b = await p.chromium.launch(**LAUNCH)
         ctx = await b.new_context(viewport={"width": 380, "height": 560}, device_scale_factor=2, timezone_id="America/Chicago")
         pg = await ctx.new_page()
         pg.on("request", lambda r: calls.append(r.url) if "/api/greeting" in r.url else None)

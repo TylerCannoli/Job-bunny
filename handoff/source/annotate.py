@@ -1,5 +1,7 @@
 # Adds numbered callouts to real screenshots. Originals are kept; annotated copies get an "-annotated" suffix.
 from PIL import Image, ImageDraw, ImageFont
+import os, pathlib
+os.chdir(pathlib.Path(__file__).resolve().parent.parent)  # run from anywhere
 F=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',30)
 AMB=(251,191,36)
 def ann(src, boxes):

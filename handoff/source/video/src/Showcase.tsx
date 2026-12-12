@@ -132,7 +132,7 @@ const Pipeline = () => {
           );
         })}
       </div>
-      <Caption from={s(5.2)} dur={s(3.8)} x={110} y={820} text="Every link checked. Budget capped at $1.50 per search." sub="Posting text is treated as untrusted data, never as instructions." />
+      <Caption from={s(5.2)} dur={s(3.8)} x={110} y={820} text="Every link checked. Spend capped per search ($1.50 default)." sub="Posting text is treated as untrusted data, never as instructions." />
     </AbsoluteFill>
   );
 };
@@ -174,7 +174,7 @@ const Result = () => {
     <AbsoluteFill style={{ background: C.bg, fontFamily: FONT, padding: "120px 160px" }}>
       <div style={{ opacity: 1 - endO }}>
         <div style={{ color: C.cyan, fontSize: 30, fontWeight: 700, letterSpacing: 6 }}>THE RESULT</div>
-        <div style={{ color: C.txt, fontSize: 80, fontWeight: 800, letterSpacing: -2, marginTop: 14, lineHeight: 1.05 }}>Fewer tabs. No dead links.<br />Drafts that only say what's true.</div>
+        <div style={{ color: C.txt, fontSize: 80, fontWeight: 800, letterSpacing: -2, marginTop: 14, lineHeight: 1.05 }}>Fewer tabs. Dead links dropped.<br />Drafts that stick to your profile.</div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 22, marginTop: 70 }}>
           {chips.map(([t, c], i) => {
             const p = spring({ frame: f - s(1.5 + i * 0.6), fps, config: { damping: 15 } });

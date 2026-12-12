@@ -113,6 +113,7 @@ git checkout handoff/beyond-the-build</pre>
 <div class="expect"><b>Expect:</b> <code>Test Files 2 passed (2)</code> and <code>Tests 20 passed (20)</code>.</div></li>
 <li><b>Start the sample career pages</b> in a separate terminal. Demo listings link to stand-in career pages, and Bunny checks every link before showing a job. This helper answers those checks on your own machine, so demo mode works offline. Keep it running.
 <pre>python3 handoff/tools/sample-career-pages.py 8099</pre>
+<p style="font-size:14px">On Windows, use <code>python</code> or <code>py</code> instead of <code>python3</code>.</p>
 <div class="expect"><b>Expect:</b> no output. It keeps running quietly. (Pages ending in <code>/dead</code> return "not found" on purpose, so you can watch Bunny drop a dead link.)</div></li>
 <li><b>Start Job Bunny in demo mode</b> (macOS or Linux):
 <pre>JOB_BUNNY_FIXTURE=1 JOB_BUNNY_FIXTURE_BASE=http://127.0.0.1:8099/jobs npm run dev</pre>

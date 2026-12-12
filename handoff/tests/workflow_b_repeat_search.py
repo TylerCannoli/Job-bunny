@@ -1,11 +1,15 @@
 import asyncio, json, urllib.request
 from playwright.async_api import async_playwright
-E='/home/claude/out/evidence/'
+import os
+# Uses Playwright's bundled Chromium unless CHROME points to a browser binary.
+LAUNCH = {'executable_path': os.environ['CHROME'], 'args': ['--no-sandbox']} if os.environ.get('CHROME') else {}
+import pathlib
+E = str(pathlib.Path(__file__).resolve().parent.parent / 'evidence') + '/'
 def get(p): return json.load(urllib.request.urlopen('http://127.0.0.1:4747'+p))
 async def main():
     before = len(get('/api/jobs'))
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        b = await p.chromium.launch(**LAUNCH)
         c = await b.new_context(viewport={'width':1280,'height':800}, device_scale_factor=1.5)
         pg = await c.new_page()
         await pg.goto('http://localhost:1420/#/dashboard/jobs'); await pg.wait_for_timeout(1500)

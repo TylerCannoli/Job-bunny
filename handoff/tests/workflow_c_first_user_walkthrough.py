@@ -1,12 +1,17 @@
 import asyncio
 from playwright.async_api import async_playwright
-G='/home/claude/out/guide-shots/'
-REC='/home/claude/run/rec/'
+import os
+# Uses Playwright's bundled Chromium unless CHROME points to a browser binary.
+LAUNCH = {'executable_path': os.environ['CHROME'], 'args': ['--no-sandbox']} if os.environ.get('CHROME') else {}
+import pathlib
+HERE = pathlib.Path(__file__).resolve().parent.parent
+G = str(HERE / 'screenshots') + '/'
+REC = str(HERE / 'evidence' / 'recordings') + '/'
 UI='http://localhost:1420/'
 async def pause(pg, ms=900): await pg.wait_for_timeout(ms)
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        b = await p.chromium.launch(**LAUNCH)
         # ---------------- widget ----------------
         w = await b.new_context(viewport={'width':400,'height':600}, device_scale_factor=2, timezone_id='America/Chicago',
                                 record_video_dir=REC+'widget', record_video_size={'width':800,'height':1200})
