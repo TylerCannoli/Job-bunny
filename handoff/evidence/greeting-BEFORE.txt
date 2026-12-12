@@ -1,0 +1,7 @@
+seeded last_visit = 2026-12-02T09:51:18.000Z (10 days ago)
+/api/greeting requests on one page load = 2
+bubble text = 'Back already? I respect the hustle.'
+FAIL exactly one greeting request
+FAIL week-bucket line shown
+FAIL new-jobs count mentioned
+RESULT: FAIL

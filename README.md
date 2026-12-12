@@ -82,6 +82,10 @@ Design choices worth knowing:
 - **Structured output only.** Workers must answer through a schema, which is validated before anything is stored.
 - **Local first.** Everything is in one SQLite file at `~/.job-bunny/job-bunny.db`. Export and delete-all are in Settings. The API key lives in `server/.env`, which is gitignored.
 
+## Handoff package
+
+[`handoff/`](handoff/) has a getting-started guide (PDF), an interactive project overview, an infographic, a 60-second showcase video, a test report with before/after evidence, and a changelog. Start at [`handoff/index.html`](handoff/index.html) or [`handoff/README.md`](handoff/README.md).
+
 ## Project layout
 
 ```

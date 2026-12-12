@@ -1,0 +1,29 @@
+
+ RUN  v5.1.2 /home/claude/job-bunny/server
+
+ ✓ test/pipeline.test.ts > dedupe fingerprint > normalizes case, punctuation and parentheticals 2ms
+ ✓ test/pipeline.test.ts > link verification > marks live links verified and 404s dead 18ms
+ ✓ test/pipeline.test.ts > link verification > reports unreachable hosts as unverified, not verified 1ms
+ ✓ test/pipeline.test.ts > budget > throws when spend exceeds the per-run cap 1ms
+ ✓ test/pipeline.test.ts > end-to-end search (mock LLM + fixture provider) > plans, collects, dedupes, normalizes, verifies, evaluates, persists ≤ target and never pads 488ms
+ ✓ test/pipeline.test.ts > end-to-end search (mock LLM + fixture provider) > second run dedupes against history → saves nothing new 776ms
+ ✓ test/pipeline.test.ts > end-to-end search (mock LLM + fixture provider) > a failing source does not fail the run 469ms
+ ✓ test/pipeline.test.ts > end-to-end search (mock LLM + fixture provider) > prevents duplicate concurrent runs and supports cancellation 154ms
+ ✓ test/pipeline.test.ts > chat fast intents > parses search commands without a model call 1ms
+ ✓ test/pipeline.test.ts > chat fast intents > parses application prep by job number 0ms
+ ✓ test/pipeline.test.ts > chat fast intents > schedules and unschedules daily search 0ms
+ ✓ test/pipeline.test.ts > chat fast intents > is honest about Duet 0ms
+ ✓ test/pipeline.test.ts > application drafting > asks for info instead of inventing when the profile is empty 2ms
+ ✓ test/pipeline.test.ts > application drafting > drafts stay editable and need explicit approval 153ms
+ ✓ test/pipeline.test.ts > HTTP API > serves greeting, records visit, toggles schedule, tracks job status, exports and deletes data 21ms
+ ✓ test/greeting.test.ts > greeting > first visit is excited 2ms
+ ✓ test/greeting.test.ts > greeting > same calendar day → 'Back already?' style 11ms
+ ✓ test/greeting.test.ts > greeting > yesterday local time counts as 'days' even if < 24h 0ms
+ ✓ test/greeting.test.ts > greeting > one week → excited, ear springs up 0ms
+ ✓ test/greeting.test.ts > greeting > a month → missing-person report 1ms
+
+ Test Files  2 passed (2)
+      Tests  20 passed (20)
+   Start at  03:51:58
+   Duration  2.55s (tests 90%, import 7%, transform 2%)
+

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job Bunny v0.1: Project Overview</title>
+<style>
+:root{--g950:#0b0f14;--g900:#11161d;--g800:#1a212b;--g700:#242d39;--g600:#2f3a49;--g500:#4a5568;--cyan:#38e8ff;--blue:#2a9df4;--fu:#f0abfc;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;--txt:#e6edf3;--mut:#94a3b8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--g950);color:var(--txt);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--cyan)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.layout{display:flex;min-height:100vh}
+aside{width:240px;flex:none;border-right:1px solid var(--g800);padding:18px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:12px}
+.brand{display:flex;gap:10px;align-items:center}.brand b{display:block;letter-spacing:.02em}.brand small{color:var(--mut);font-size:11px}
+aside nav{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+aside nav a{color:var(--mut);text-decoration:none;padding:6px 12px;border-radius:8px;font-size:14px}
+aside nav a:hover,aside nav a.on{background:var(--g800);color:#fff}
+.pill{display:inline-block;white-space:nowrap;border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:600}
+.p-fact{background:rgba(52,211,153,.15);color:var(--ok)}.p-unver{background:rgba(251,191,36,.14);color:var(--warn)}.p-plan{background:rgba(148,163,184,.16);color:#cbd5e1}
+main{flex:1;min-width:0;padding:28px 40px 60px;max-width:1100px}
+section{padding:26px 0;border-bottom:1px solid var(--g800);scroll-margin-top:12px}
+h1{font-size:32px;line-height:1.15;margin:6px 0 10px;letter-spacing:-.02em}
+h2{font-size:21px;margin:0 0 10px}
+h3{font-size:15px;margin:0 0 6px}
+.kicker{color:var(--cyan);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.lead{font-size:17px;color:#cbd5e1;max-width:760px}
+.muted{color:var(--mut)}
+.card{background:var(--g900);border:1px solid var(--g800);border-radius:14px;padding:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.hero{display:grid;grid-template-columns:1.3fr .9fr;gap:22px;align-items:center}
+.hero img{width:100%;border-radius:14px;border:1px solid var(--g700)}
+.stat b{display:block;font-size:26px;color:var(--cyan)}.stat span{color:var(--mut);font-size:13px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:8px 0 14px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+/* pipeline stepper */
+.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.step{background:var(--g900);border:1px solid var(--g700);border-radius:12px;padding:10px;text-align:left;color:var(--txt);border-top:4px solid var(--c)}
+.step[aria-selected=true]{background:var(--g800);border-color:var(--c);box-shadow:0 0 14px rgba(56,232,255,.25)}
+.step .n{font-size:20px;font-weight:800;color:var(--c)}.step .t{font-size:13px;font-weight:600;display:block}
+.step .w{font-size:10.5px;letter-spacing:.12em;color:var(--c);font-weight:700}
+.detail{margin-top:12px;min-height:118px}
+.detail .who{font-weight:700}
+.navrow{display:flex;gap:8px;margin-top:10px}
+.btn{background:var(--g800);color:var(--txt);border:1px solid var(--g600);border-radius:10px;padding:6px 12px;font-size:13px}
+.btn:hover{border-color:var(--g500)}
+.btn.primary{background:var(--cyan);color:var(--g950);border-color:var(--cyan);font-weight:700}
+/* status filter */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.filters button{background:var(--g800);color:var(--mut);border:1px solid var(--g600);border-radius:999px;padding:4px 12px;font-size:13px}
+.filters button[aria-pressed=true]{background:var(--cyan);color:var(--g950);border-color:var(--cyan);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-top:1px solid var(--g800)}
+th{color:var(--mut);font-weight:500;font-size:12px;border-top:0}
+td:first-child{font-weight:600;white-space:nowrap}
+.count{color:var(--mut);font-size:13px;margin-left:6px}
+/* checklist */
+.check label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--g800)}
+.check input{accent-color:var(--cyan);width:16px;height:16px;margin-top:3px;flex:none}
+.check code,code{background:var(--g800);border-radius:6px;padding:1px 6px;font-size:12.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.bar{height:6px;background:var(--g800);border-radius:6px;overflow:hidden;margin:8px 0 4px}.bar div{height:100%;width:0;background:var(--cyan);transition:width .2s}
+/* format toggle */
+.seg{display:inline-flex;border:1px solid var(--g600);border-radius:10px;overflow:hidden;margin-bottom:10px}
+.seg button{background:transparent;color:var(--mut);border:0;padding:6px 14px;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--g700);color:#fff}
+.next li{margin:6px 0}
+.risk{border-left:3px solid var(--warn);padding-left:12px}
+footer{color:var(--mut);font-size:12.5px;padding-top:18px}
+.js-only{display:none}.js .js-only{display:block}.js .js-flex{display:flex}
+@media (max-width:860px){aside{display:none}main{padding:20px}.hero,.grid2,.grid3{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar div{transition:none}}
+@media print{aside,.filters,.navrow,.seg,.js-only{display:none!important}body{background:#fff;color:#111}.card,.step{background:#fff;border-color:#bbb}main{max-width:none;padding:0}[hidden]{display:block!important}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside aria-label="Sections">
+  <div class="brand">__MASCOT__<div><b>Job Bunny</b><small>v0.1 · project overview</small></div></div>
+  <nav>
+    <a href="#purpose" class="on">Purpose &amp; audience</a>
+    <a href="#how">How a search works</a>
+    <a href="#status">Current status</a>
+    <a href="#limits">Limitations</a>
+    <a href="#try">Try it (checklist)</a>
+    <a href="#next">Next steps</a>
+    <a href="#formats">Text vs visual</a>
+  </nav>
+  <div style="margin-top:auto;font-size:11px;color:var(--mut)">Labels: <span class="pill p-fact">Verified</span> <span class="pill p-unver">Built, unverified</span> <span class="pill p-plan">Planned</span></div>
+</aside>
+<main>
+<section id="purpose">
+  <div class="hero">
+    <div>
+      <div class="kicker">Handoff overview · checked Dec 12, 2026</div>
+      <h1>A robot rabbit that hunts for jobs while you do something else.</h1>
+      <p class="lead">Job Bunny is a desktop companion. You tell him what you want. He plans a search with Claude Opus, gives the bulk work to Claude Sonnet, checks every application link, and shows you a short, scored list. He also drafts application answers from your profile, without making anything up.</p>
+      <div class="grid3" style="margin-top:16px">
+        <div class="card stat"><b>20 / 20</b><span>automated tests pass</span></div>
+        <div class="card stat"><b>7 steps</b><span>per search, 3 use a model</span></div>
+        <div class="card stat"><b>10</b><span>MCP tools for Claude clients</span></div>
+      </div>
+    </div>
+    <figure style="margin:0"><img src="data:image/jpeg;base64,__WIDGET__" alt="Real screenshot: Bunny's speech bubble says 'Done! 8 verified jobs ready.' after a demo-mode search, with both ears up"><figcaption class="muted" style="font-size:12px;margin-top:6px">Real screenshot from demo mode. These are sample listings, not live jobs.</figcaption></figure>
+  </div>
+  <div class="grid2" style="margin-top:18px">
+    <div class="card"><h3>Who this page is for</h3><p class="muted" style="margin:0">The <b style="color:var(--txt)">next person</b>: a classmate or developer who wants to run Job Bunny for their own search and help move it from demo mode to live use. You should know how to run <code>npm</code> commands. You don't need an API key to try it.</p></div>
+    <div class="card"><h3>What it is not (yet)</h3><p class="muted" style="margin:0">It is not a finished installer, and it never applies to jobs for you. Everything shown as working was tested in <b style="color:var(--txt)">demo mode</b>: canned AI output and labelled sample listings.</p></div>
+  </div>
+</section>
+
+<section id="how">
+  <h2>How a search works</h2>
+  <p class="muted" style="margin:0">Click a step, or use the arrow keys, to see what happens and who does it. The colours match the app's AI activity log.</p>
+  <div class="legend"><span><i style="background:var(--fu)"></i>Claude Opus</span><span><i style="background:var(--cyan)"></i>Claude Sonnet</span><span><i style="background:#cbd5e1"></i>Plain code (free)</span></div>
+  <div class="steps" role="tablist" aria-label="Search pipeline steps" id="steps"></div>
+  <div class="card detail" id="step-detail" role="tabpanel" aria-live="polite"></div>
+  <div class="navrow js-flex js-only"><button class="btn" id="prev">← Previous</button><button class="btn primary" id="next">Next step →</button></div>
+  <noscript><p class="muted">Steps: 1 Plan (Opus) · 2 Collect (code) · 3 Dedupe (code) · 4 Extract and screen (Sonnet) · 5 Verify links (code) · 6 Score (Opus) · 7 Save top N, never padded (code).</p></noscript>
+</section>
+
+<section id="status">
+  <h2>Current status <span class="count" id="status-count"></span></h2>
+  <p class="muted" style="margin-top:0">Each row says what is known and how it was checked. Filter by label.</p>
+  <div class="filters js-only js-flex" role="group" aria-label="Filter capabilities by status">
+    <button aria-pressed="true" data-f="all">All</button>
+    <button aria-pressed="false" data-f="fact">Verified</button>
+    <button aria-pressed="false" data-f="unver">Built, unverified</button>
+    <button aria-pressed="false" data-f="plan">Planned</button>
+  </div>
+  <table id="status-table">
+    <thead><tr><th scope="col">Capability</th><th scope="col">Label</th><th scope="col">Evidence or note</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</section>
+
+<section id="limits">
+  <h2>Limitations to know before you rely on it</h2>
+  <div class="grid2">
+    <div class="card risk"><h3>Demo scores mean nothing</h3><p class="muted" style="margin:0">With no API key, scores are assigned by list position. In testing, a sample <i>Senior Accountant</i> listing ranked #1 with a 95. A real Opus key is needed before scores mean anything.</p></div>
+    <div class="card risk"><h3>Never run live</h3><p class="muted" style="margin:0">The Claude API calls and live job-board adapters are written but have not been run against real endpoints. Model IDs and prices come from <code>server/.env</code>.</p></div>
+    <div class="card risk"><h3>Desktop shell not compiled</h3><p class="muted" style="margin:0">The Tauri 2 shell (transparent, always-on-top widget and tray menu) has not been built. Today the UI runs in a browser.</p></div>
+    <div class="card risk"><h3>Install friction</h3><p class="muted" style="margin:0">Dependencies are pinned to <code>"latest"</code>. On a network that blocks nodejs.org, <code>better-sqlite3</code> fails to build until <code>npm_config_nodedir</code> points to local Node headers.</p></div>
+  </div>
+</section>
+
+<section id="try">
+  <h2>Try it yourself <span class="count" id="try-count"></span></h2>
+  <div class="bar js-only" aria-hidden="true"><div id="try-bar"></div></div>
+  <p class="muted js-only" id="try-note" style="font-size:12.5px;margin:2px 0 6px">Your ticks stay in this browser only.</p>
+  <div class="check" id="try-list">
+    <label><input type="checkbox" data-k="node"> Install Node.js 20 or newer, then <code>git clone https://github.com/TylerCannoli/job-bunny</code></label>
+    <label><input type="checkbox" data-k="install"> Run <code>npm install</code>. If better-sqlite3 fails, see the Troubleshooting section in the guide.</label>
+    <label><input type="checkbox" data-k="test"> Run <code>npm test</code> and expect <b>20 passed</b></label>
+    <label><input type="checkbox" data-k="run"> Start demo mode with <code>JOB_BUNNY_FIXTURE=1 npm run dev</code></label>
+    <label><input type="checkbox" data-k="widget"> Open <code>localhost:1420/#/widget</code>. Bunny greets you as a new human.</label>
+    <label><input type="checkbox" data-k="search"> Ask "Find me 10 remote AI engineer jobs" and open the dashboard</label>
+    <label><input type="checkbox" data-k="draft"> Open a job, draft a cover letter, edit it, and approve it</label>
+    <label><input type="checkbox" data-k="key"> Optional: add <code>ANTHROPIC_API_KEY</code> to <code>server/.env</code> for the first live run</label>
+  </div>
+  <button class="btn js-only" id="try-reset" style="margin-top:10px">Reset checklist</button>
+</section>
+
+<section id="next">
+  <h2>Next steps, in order</h2>
+  <ol class="next">
+    <li><span class="pill p-plan">Planned</span> Run one real search with an API key and live sources. Record the actual cost and tune the scoring prompt on real results.</li>
+    <li><span class="pill p-plan">Planned</span> Compile and package the Tauri desktop app.</li>
+    <li><span class="pill p-plan">Planned</span> Swap the SVG mascot for the final Job Bunny artwork.</li>
+    <li><span class="pill p-plan">Planned</span> Import résumés from PDF (paste-as-text only today).</li>
+    <li><span class="pill p-plan">Suggested</span> Show "search finished" inside the chat panel too. Today it only appears after you close the chat.</li>
+    <li><span class="pill p-plan">Suggested</span> Pin dependency versions instead of <code>"latest"</code> so installs are repeatable.</li>
+  </ol>
+</section>
+
+<section id="formats">
+  <h2>Same facts, two formats</h2>
+  <p class="muted" style="margin-top:0">The assignment asks for a text version and a visual version of the same information. Switch between them.</p>
+  <div class="seg js-only js-flex" role="group" aria-label="Choose format"><button aria-pressed="true" id="f-text">Text summary</button><button aria-pressed="false" id="f-vis">Visual</button></div>
+  <div id="fmt-text" class="card"><p style="margin:0">Job Bunny v0.1 is a desktop job-search companion built with TypeScript, React and SQLite. A search runs seven steps. Opus plans and scores, Sonnet extracts fields, and plain code collects, dedupes and checks links. At most the requested number of verified jobs is saved, and the list is never padded. Drafts use only the user's profile and mark gaps as [NEEDS INFO]. Verified in demo mode: 20/20 tests, the full UI flow and 10 MCP tools. Not yet verified: live Claude API calls, live job boards and the compiled Tauri app.</p></div>
+  <div id="fmt-vis" hidden><img src="data:image/jpeg;base64,__JOBS__" alt="Real dashboard screenshot: New jobs list with match scores, salary, source and a link-verified mark on each job" style="width:100%;border-radius:12px;border:1px solid var(--g700)"><p class="muted" style="font-size:12px">Real dashboard screenshot (demo mode). The full infographic is <a href="infographic.svg">infographic.svg</a>.</p></div>
+</section>
+
+<footer>Built from the Job Bunny repository (branch <code>handoff/beyond-the-build</code>), its tests and a demo-mode walkthrough on Dec 12, 2026. This page works offline. Companion files: the user guide, the test report and the changelog.</footer>
+</main>
+</div>
+<script>
+(function(){
+document.documentElement.classList.add('js');
+var store=null;try{localStorage.setItem('jb-ov-t','1');localStorage.removeItem('jb-ov-t');store=localStorage}catch(e){}
+// ---------- pipeline stepper ----------
+var S=[
+ ['1','Plan','Opus','var(--fu)','Opus reads your request, preferences and profile headline, then writes 1–4 short keyword queries and a one-line rationale.','Uses the planning budget check first. The rationale appears in AI activity.'],
+ ['2','Collect','code','#cbd5e1','Plain-code collectors call each job source for each query, at most 4 at a time.','If one source fails (for example an HTTP 503), the run carries on with the others. This is tested.'],
+ ['3','Dedupe','code','#cbd5e1','Removes repeats within this run and anything seen in earlier runs, using a normalised company + title + location fingerprint. Your excluded keywords and remote-only setting are applied here.','Verified: a repeat search saved 1 new job instead of re-saving the earlier 8.'],
+ ['4','Extract, screen','Sonnet','var(--cyan)','Sonnet workers read 5 postings per call (up to 4 workers) and pull out requirements, work mode and salary. They flag clearly irrelevant listings.','Posting text is wrapped as untrusted data. If a batch fails, the raw data is kept rather than dropped.'],
+ ['5','Verify links','code','#cbd5e1','Each application link gets a HEAD request (with a GET fallback). Links that return 404 or 410, show a "no longer available" notice, or can\'t be reached are dropped.','Verified: the sample dead-link job was dropped in every run.'],
+ ['6','Score','Opus','var(--fu)','Opus scores each verified job 0–100 against your profile and preferences, and writes 2–3 sentences on why it fits and what is missing.','In demo mode this step is canned: scores follow list position.'],
+ ['7','Save top N','code','var(--ok)','The best-scoring jobs are saved, up to your target (10 by default). If only 7 pass, you get 7.','Verified: a 10-job request saved 8, then 1. Nothing was padded.']
+];
+var wrap=document.getElementById('steps'),det=document.getElementById('step-detail'),cur=0;
+S.forEach(function(s,i){var b=document.createElement('button');b.className='step';b.setAttribute('role','tab');b.id='st'+i;b.setAttribute('aria-controls','step-detail');b.style.setProperty('--c',s[3]);
+ b.innerHTML='<span class="n">'+s[0]+'</span><span class="t">'+s[1]+'</span><span class="w">'+s[2].toUpperCase()+'</span>';
+ b.addEventListener('click',function(){show(i)});
+ b.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){show(Math.min(6,i+1));wrap.children[Math.min(6,i+1)].focus()}if(e.key==='ArrowLeft'){show(Math.max(0,i-1));wrap.children[Math.max(0,i-1)].focus()}});
+ wrap.appendChild(b)});
+function show(i){cur=i;[].forEach.call(wrap.children,function(b,k){b.setAttribute('aria-selected',String(k===i));b.tabIndex=k===i?0:-1});var s=S[i];
+ det.setAttribute('aria-labelledby','st'+i);
+ det.innerHTML='<h3>Step '+s[0]+' · '+s[1]+' · <span class="who" style="color:'+s[3]+'">'+(s[2]==='code'?'plain code, no model':'Claude '+s[2])+'</span></h3><p style="margin:4px 0">'+s[4]+'</p><p class="muted" style="margin:0;font-size:13.5px">'+s[5]+'</p>';
+ document.getElementById('prev').disabled=i===0;document.getElementById('next').textContent=i===6?'Start over ↺':'Next step →'}
+document.getElementById('prev').addEventListener('click',function(){show(Math.max(0,cur-1))});
+document.getElementById('next').addEventListener('click',function(){show(cur===6?0:cur+1)});
+show(0);
+// ---------- status table + filter ----------
+var R=[
+ ['Search pipeline (7 steps)','fact','Full run in demo mode with sample listings: 8 of 10 requested saved (1 duplicate and 1 dead link removed).'],
+ ['Dedupe across runs','fact','A repeat search saved 1 new job and re-saved none of the earlier 8 (Workflow B in the test report).'],
+ ['Link verification','fact','The sample dead link was dropped in both runs. Unit tests cover live, 404 and unreachable links.'],
+ ['Time-away greeting','fact','Was broken in dev mode and fixed on this branch. The regression test fails before the fix and passes after (Workflow A).'],
+ ['Chat commands','fact','"Find me 10 remote AI engineer jobs" started a search through a code-matched command, with no model call.'],
+ ['Application drafting guardrails','fact','An empty profile gave [NEEDS INFO] instead of a draft. Edit, then approve, worked in the UI.'],
+ ['Pipeline tracking (saved / applied)','fact','"Mark applied" moved the job to the Applied tab.'],
+ ['MCP server','fact','A real MCP client over stdio listed 10 tools, and list_jobs read the app\'s database.'],
+ ['Budget caps, cancel, one run at a time','fact','Covered by unit tests (budget, duplicate-run and cancellation tests).'],
+ ['Real Opus / Sonnet calls','unver','Code is written, but it has never been run against the live API. Demo mode uses canned output.'],
+ ['Live job sources','unver','Adapters for Remotive, Arbeitnow, Greenhouse, Lever, Ashby, USAJOBS and Adzuna are written. In this test environment the two keyless sources were unreachable, so the run used sample data.'],
+ ['Cost per search','unver','$0.40–$1.00 is an estimate and has not been measured. Each run is capped at $1.50.'],
+ ['Tauri desktop shell','unver','Config and Rust entry point are written. Not compiled.'],
+ ['Daily scheduled search','unver','The schedule toggle and cron field work in the UI. A scheduled run firing at its set time was not observed.'],
+ ['Résumé import from PDF','plan','Roadmap item. Today you paste plain text.'],
+ ['Final mascot artwork','plan','Roadmap item. Today Bunny is an SVG drawing.'],
+ ['Voice','plan','Not built.'],
+ ['Claude Duet messaging','plan','Not supported: no public API was found. Bunny says so in chat. See docs/DUET.md.']
+];
+var L={fact:['p-fact','Verified'],unver:['p-unver','Built, unverified'],plan:['p-plan','Planned / not built']};
+var tb=document.querySelector('#status-table tbody');
+function render(f){tb.innerHTML='';var n=0;R.forEach(function(r){if(f!=='all'&&r[1]!==f)return;n++;var tr=document.createElement('tr');
+ tr.innerHTML='<td>'+r[0]+'</td><td><span class="pill '+L[r[1]][0]+'">'+L[r[1]][1]+'</span></td><td class="muted">'+r[2]+'</td>';tb.appendChild(tr)});
+ document.getElementById('status-count').textContent='· showing '+n+' of '+R.length}
+[].forEach.call(document.querySelectorAll('.filters button'),function(b){b.addEventListener('click',function(){[].forEach.call(document.querySelectorAll('.filters button'),function(x){x.setAttribute('aria-pressed',String(x===b))});render(b.dataset.f)})});
+render('all');
+// ---------- checklist ----------
+var KEY='jb-overview-try-v1',boxes=[].slice.call(document.querySelectorAll('#try-list input'));
+try{var saved=JSON.parse((store&&store.getItem(KEY))||'{}');boxes.forEach(function(b){b.checked=!!saved[b.dataset.k]})}catch(e){}
+if(!store)document.getElementById('try-note').textContent='Browser storage is off, so ticks last only while this page is open.';
+function upd(save){var n=boxes.filter(function(b){return b.checked}).length;document.getElementById('try-count').textContent='· '+n+' of '+boxes.length+' done';document.getElementById('try-bar').style.width=(n/boxes.length*100)+'%';
+ if(save&&store){var d={};boxes.forEach(function(b){d[b.dataset.k]=b.checked});try{store.setItem(KEY,JSON.stringify(d))}catch(e){}}}
+boxes.forEach(function(b){b.addEventListener('change',function(){upd(true)})});
+document.getElementById('try-reset').addEventListener('click',function(){boxes.forEach(function(b){b.checked=false});upd(true)});
+upd(false);
+// ---------- format toggle ----------
+var ft=document.getElementById('f-text'),fv=document.getElementById('f-vis'),pt=document.getElementById('fmt-text'),pv=document.getElementById('fmt-vis');
+function fmt(v){pt.hidden=v;pv.hidden=!v;ft.setAttribute('aria-pressed',String(!v));fv.setAttribute('aria-pressed',String(v))}
+ft.addEventListener('click',function(){fmt(false)});fv.addEventListener('click',function(){fmt(true)});
+// ---------- nav highlight ----------
+var links=[].slice.call(document.querySelectorAll('aside nav a'));
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('main section').forEach(function(s){io.observe(s)})}
+})();
+</script>
+</body>
+</html>

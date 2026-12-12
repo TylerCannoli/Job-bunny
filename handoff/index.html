@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job Bunny: Handoff Package</title>
+<style>
+:root{--g950:#0b0f14;--g900:#11161d;--g800:#1a212b;--g600:#2f3a49;--cyan:#38e8ff;--txt:#e6edf3;--mut:#94a3b8;--ok:#34d399;--warn:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:var(--g950);color:var(--txt);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:980px;margin:auto;padding:44px 24px 60px}
+.kicker{color:var(--cyan);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:34px;margin:6px 0 8px;letter-spacing:-.02em}h2{font-size:19px;margin:34px 0 10px}
+p{color:#cbd5e1}a{color:var(--cyan)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{display:block;background:var(--g900);border:1px solid var(--g800);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--txt)}
+.card:hover,.card:focus-visible{border-color:var(--cyan);outline:none}
+.card b{display:block;font-size:15.5px}.card span{color:var(--mut);font-size:13.5px}.card em{font-style:normal;color:var(--cyan);font-size:11.5px;font-weight:700;letter-spacing:.1em}
+.files{font:13px/1.6 ui-monospace,Menlo,monospace;background:var(--g900);border:1px solid var(--g800);border-radius:12px;padding:14px;white-space:pre;overflow-x:auto;color:#cbd5e1}
+.note{border-left:3px solid var(--warn);padding:6px 12px;color:#e8d9a8;background:rgba(251,191,36,.06);border-radius:0 8px 8px 0}
+img.hero{width:100%;border-radius:14px;border:1px solid var(--g800);margin-top:14px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<div class="kicker">Beyond the Build · handoff package</div>
+<h1>Job Bunny: everything the next person needs</h1>
+<p>Job Bunny is a desktop robot rabbit that finds jobs, checks every application link, and drafts application answers using only your profile. This folder makes the project easy to understand, run, see and trust. Every screenshot and recording comes from the running app (demo mode, Dec 12, 2026).</p>
+<p><b>Next person:</b> a classmate or developer who wants to use Job Bunny for their own job search and help take it from demo mode to live.</p>
+<a href="infographic.svg"><img class="hero" src="infographic.png" alt="Infographic: Job Bunny's seven-step search pipeline, guardrails, drafting flow and verification status"></a>
+
+<h2>Part 1 · Visualize</h2>
+<div class="grid">
+<a class="card" href="infographic.svg"><em>INFOGRAPHIC</em><b>infographic.svg / .png</b><span>Editable SVG, built by <code>source/make_infographic.py</code>. Every label is checked against the source code.</span></a>
+<a class="card" href="overview.html"><em>INTERACTIVE</em><b>overview.html</b><span>Self-contained and works offline. Pipeline stepper, status filter, try-it checklist, text/visual toggle.</span></a>
+<a class="card" href="format-comparison.md"><em>COMPARISON</em><b>format-comparison.md</b><span>The same facts as text, infographic and interactive page, and what each format is best for.</span></a>
+</div>
+<h2>Part 2 · Document</h2>
+<div class="grid">
+<a class="card" href="guide.pdf"><em>USER GUIDE</em><b>guide.pdf</b><span>Getting started: install, first search, draft and approve, track, troubleshooting. 14 real screenshots.</span></a>
+<a class="card" href="guide.html"><em>USER GUIDE</em><b>guide.html</b><span>The same guide as a web page (uses <code>screenshots/</code>).</span></a>
+</div>
+<h2>Part 3 · Showcase</h2>
+<div class="grid">
+<a class="card" href="showcase.mp4"><em>VIDEO · 60 s</em><b>showcase.mp4</b><span>1080p, 6 scenes: problem, meet Bunny, real chat footage, pipeline, real dashboard footage, result.</span></a>
+<a class="card" href="source/video/README.md"><em>SOURCE</em><b>source/video/</b><span>Remotion project. Re-render with <code>npm run render</code>.</span></a>
+</div>
+<h2>Part 4 · Prove</h2>
+<div class="grid">
+<a class="card" href="test-report.md"><em>TESTS</em><b>test-report.md</b><span>4 workflows, including a before/after bug fix (time-away greeting), and an honest list of what's still unverified.</span></a>
+<a class="card" href="evidence/"><em>EVIDENCE</em><b>evidence/ · tests/</b><span>Before/after screenshots, test output, MCP check, screen recordings, re-runnable test scripts.</span></a>
+<a class="card" href="changelog.md"><em>CHANGELOG</em><b>changelog.md</b><span>Added / Improved / Fixed / Known issues, each tied to a commit or test.</span></a>
+<a class="card" href="changelog-update-prompt.md"><em>MAINTENANCE</em><b>changelog-update-prompt.md</b><span>A repeatable git-log-to-changelog prompt and checklist.</span></a>
+</div>
+<h2>Across all parts</h2>
+<div class="grid">
+<a class="card" href="tool-log.md"><em>TOOL LOG</em><b>tool-log.md</b><span>8 tools investigated, 6 used, with versions, evidence and corrections.</span></a>
+<a class="card" href="reflection.md"><em>REFLECTION</em><b>reflection.md</b><span>Draft, about 250 words.</span></a>
+</div>
+<h2>What's in the folder</h2>
+<div class="files">handoff/
+  index.html                  this page
+  infographic.svg / .png      Part 1A
+  overview.html               Part 1B (self-contained)
+  format-comparison.md        text vs visual vs interactive
+  guide.html / guide.pdf      Part 2
+  screenshots/                14 real screenshots (+ annotated copies)
+  showcase.mp4                Part 3
+  test-report.md              Part 4A
+  evidence/                   before/after, test output, recordings
+  tests/                      re-runnable test scripts
+  changelog.md                Part 4B
+  changelog-update-prompt.md  Part 4B maintenance workflow
+  tool-log.md · reflection.md
+  tools/sample-career-pages.py  offline demo helper
+  source/                     infographic, overview and video source</div>
+<p class="note">Honesty line: everything marked as working was tested in <b>demo mode</b> (mock AI, labelled sample listings). The live Claude API, live job boards and the compiled desktop app have not been run yet.</p>
+</div></body></html>

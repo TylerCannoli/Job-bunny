@@ -1,0 +1,7 @@
+seeded last_visit = 2026-12-02T09:51:31.000Z (10 days ago)
+/api/greeting requests on one page load = 1
+bubble text = "Long time no see! I've been busy. I found 8 new jobs while you were gone."
+PASS exactly one greeting request
+PASS week-bucket line shown
+PASS new-jobs count mentioned
+RESULT: PASS

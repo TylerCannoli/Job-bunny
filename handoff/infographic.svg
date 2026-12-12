@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="t d" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif">
+<title id="t">Job Bunny v0.1: how one job search works</title>
+<desc id="d">A seven-step pipeline: Opus plans, plain-code collectors fetch and dedupe, Sonnet workers extract and screen, plain code verifies links, Opus scores, and the top results are saved without padding. Guardrails, the drafting flow and verification status are shown below.</desc>
+<rect width="1600" height="1000" fill="#0b0f14"/>
+<text x="60" y="78" fill="#38e8ff" font-size="15" font-weight="700" letter-spacing="3">JOB BUNNY · v0.1 · PROJECT OVERVIEW</text>
+<text x="60" y="128" fill="#e6edf3" font-size="44" font-weight="800">How Bunny finds you 10 jobs (or fewer, honestly)</text>
+<text x="60" y="166" fill="#94a3b8" font-size="19">A desktop robot rabbit that plans with Claude Opus, delegates to Claude Sonnet, checks every link, and never pads the list.</text>
+<g transform="translate(1410,40) scale(1.05)">
+<path d="M38 48 C30 30,32 8,42 6 C52 8,52 32,46 48Z" fill="#f1f4f8" stroke="#9aa5b4"/><rect x="40.5" y="16" width="3" height="26" rx="1.5" fill="#38e8ff"/>
+<path d="M74 48 C68 32,68 8,78 6 C88 8,90 30,82 48Z" fill="#f1f4f8" stroke="#9aa5b4"/><rect x="76.5" y="16" width="3" height="26" rx="1.5" fill="#38e8ff"/>
+<rect x="24" y="44" width="72" height="52" rx="22" fill="#f1f4f8" stroke="#9aa5b4"/><rect x="28" y="54" width="64" height="32" rx="16" fill="#0f151c"/>
+<rect x="40" y="63" width="14" height="12" rx="4" fill="#38e8ff"/><rect x="66" y="63" width="14" height="12" rx="4" fill="#38e8ff"/>
+<rect x="56" y="88" width="8" height="3" rx="1.5" fill="#38e8ff"/><rect x="52" y="95" width="16" height="9" rx="3" fill="#1a212b"/>
+<path d="M34 103h52a10 10 0 0 1 10 10v18a10 10 0 0 1-10 10h-52a10 10 0 0 1-10-10v-18a10 10 0 0 1 10-10z" fill="#f1f4f8" stroke="#9aa5b4"/>
+<circle cx="60" cy="122" r="9" fill="#1a212b"/><circle cx="60" cy="122" r="4.5" fill="#38e8ff"/></g>
+<rect x="60" y="197" width="16" height="16" rx="4" fill="#f0abfc"/><text x="86" y="210" fill="#94a3b8" font-size="16">Claude Opus (judgment)</text>
+<rect x="360" y="197" width="16" height="16" rx="4" fill="#38e8ff"/><text x="386" y="210" fill="#94a3b8" font-size="16">Claude Sonnet (bulk work)</text>
+<rect x="660" y="197" width="16" height="16" rx="4" fill="#cbd5e1"/><text x="686" y="210" fill="#94a3b8" font-size="16">Plain code (no model, no cost)</text>
+<rect x="60" y="250" width="200" height="330" rx="18" fill="#1a212b" stroke="#2f3a49"/>
+<text x="80" y="285" fill="#e6edf3" font-size="20" font-weight="700">You ask</text>
+<text x="80" y="320" fill="#cbd5e1" font-size="16">“Find me 10 remote</text>
+<text x="80" y="346" fill="#cbd5e1" font-size="16">AI engineer jobs”</text>
+<text x="80" y="372" fill="#94a3b8" font-size="16"></text>
+<text x="80" y="398" fill="#94a3b8" font-size="16">or click Find 10 Jobs,</text>
+<text x="80" y="424" fill="#94a3b8" font-size="16">turn on the daily</text>
+<text x="80" y="450" fill="#94a3b8" font-size="16">search, or call</text>
+<text x="80" y="476" fill="#94a3b8" font-size="16">search_jobs over MCP</text>
+<text x="80" y="540" fill="#94a3b8" font-size="13">chat commands like this are</text><text x="80" y="558" fill="#94a3b8" font-size="13">matched in code: free</text>
+<rect x="300" y="250" width="170" height="190" rx="16" fill="#11161d" stroke="#2f3a49" stroke-width="1"/>
+<rect x="300" y="250" width="170" height="8" rx="4" fill="#f0abfc"/>
+<text x="318" y="306" fill="#f0abfc" font-size="34" font-weight="800">1</text>
+<text x="318" y="346" fill="#e6edf3" font-size="19" font-weight="700">Plan</text>
+<text x="318" y="376" fill="#94a3b8" font-size="14.5">1–4 keyword queries</text>
+<text x="318" y="396" fill="#94a3b8" font-size="14.5"></text>
+<text x="318" y="424" fill="#f0abfc" font-size="13" font-weight="700" letter-spacing="1.5">OPUS</text>
+<path d="M471 345h10" stroke="#94a3b8" stroke-width="2"/><path d="M479 340l5 5-5 5" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="484" y="250" width="170" height="190" rx="16" fill="#11161d" stroke="#2f3a49" stroke-width="1"/>
+<rect x="484" y="250" width="170" height="8" rx="4" fill="#cbd5e1"/>
+<text x="502" y="306" fill="#cbd5e1" font-size="34" font-weight="800">2</text>
+<text x="502" y="346" fill="#e6edf3" font-size="19" font-weight="700">Collect</text>
+<text x="502" y="376" fill="#94a3b8" font-size="14.5">job sources, ≤4 at</text>
+<text x="502" y="396" fill="#94a3b8" font-size="14.5">once</text>
+<text x="502" y="424" fill="#cbd5e1" font-size="13" font-weight="700" letter-spacing="1.5">CODE</text>
+<path d="M655 345h10" stroke="#94a3b8" stroke-width="2"/><path d="M663 340l5 5-5 5" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="668" y="250" width="170" height="190" rx="16" fill="#11161d" stroke="#2f3a49" stroke-width="1"/>
+<rect x="668" y="250" width="170" height="8" rx="4" fill="#cbd5e1"/>
+<text x="686" y="306" fill="#cbd5e1" font-size="34" font-weight="800">3</text>
+<text x="686" y="346" fill="#e6edf3" font-size="19" font-weight="700">Dedupe</text>
+<text x="686" y="376" fill="#94a3b8" font-size="14.5">vs this run + all</text>
+<text x="686" y="396" fill="#94a3b8" font-size="14.5">history</text>
+<text x="686" y="424" fill="#cbd5e1" font-size="13" font-weight="700" letter-spacing="1.5">CODE</text>
+<path d="M839 345h10" stroke="#94a3b8" stroke-width="2"/><path d="M847 340l5 5-5 5" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="852" y="250" width="170" height="190" rx="16" fill="#11161d" stroke="#2f3a49" stroke-width="1"/>
+<rect x="852" y="250" width="170" height="8" rx="4" fill="#38e8ff"/>
+<text x="870" y="306" fill="#38e8ff" font-size="34" font-weight="800">4</text>
+<text x="870" y="346" fill="#e6edf3" font-size="19" font-weight="700">Extract, screen</text>
+<text x="870" y="376" fill="#94a3b8" font-size="14.5">5 jobs per call, ≤4</text>
+<text x="870" y="396" fill="#94a3b8" font-size="14.5">workers</text>
+<text x="870" y="424" fill="#38e8ff" font-size="13" font-weight="700" letter-spacing="1.5">SONNET</text>
+<path d="M1023 345h10" stroke="#94a3b8" stroke-width="2"/><path d="M1031 340l5 5-5 5" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="1036" y="250" width="170" height="190" rx="16" fill="#11161d" stroke="#cbd5e1" stroke-width="2.5"/>
+<rect x="1036" y="250" width="170" height="8" rx="4" fill="#cbd5e1"/>
+<text x="1054" y="306" fill="#cbd5e1" font-size="34" font-weight="800">5</text>
+<text x="1054" y="346" fill="#e6edf3" font-size="19" font-weight="700">Verify links</text>
+<text x="1054" y="376" fill="#94a3b8" font-size="14.5">dead / closed links</text>
+<text x="1054" y="396" fill="#94a3b8" font-size="14.5">dropped</text>
+<text x="1054" y="424" fill="#cbd5e1" font-size="13" font-weight="700" letter-spacing="1.5">CODE</text>
+<path d="M1207 345h10" stroke="#94a3b8" stroke-width="2"/><path d="M1215 340l5 5-5 5" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="1220" y="250" width="170" height="190" rx="16" fill="#11161d" stroke="#2f3a49" stroke-width="1"/>
+<rect x="1220" y="250" width="170" height="8" rx="4" fill="#f0abfc"/>
+<text x="1238" y="306" fill="#f0abfc" font-size="34" font-weight="800">6</text>
+<text x="1238" y="346" fill="#e6edf3" font-size="19" font-weight="700">Score 0–100</text>
+<text x="1238" y="376" fill="#94a3b8" font-size="14.5">with a reason you</text>
+<text x="1238" y="396" fill="#94a3b8" font-size="14.5">read</text>
+<text x="1238" y="424" fill="#f0abfc" font-size="13" font-weight="700" letter-spacing="1.5">OPUS</text>
+<path d="M1391 345h10" stroke="#94a3b8" stroke-width="2"/><path d="M1399 340l5 5-5 5" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="1404" y="250" width="170" height="190" rx="16" fill="#11161d" stroke="#34d399" stroke-width="2.5"/>
+<rect x="1404" y="250" width="170" height="8" rx="4" fill="#34d399"/>
+<text x="1422" y="306" fill="#34d399" font-size="34" font-weight="800">7</text>
+<text x="1422" y="346" fill="#e6edf3" font-size="19" font-weight="700">Save top N</text>
+<text x="1422" y="376" fill="#94a3b8" font-size="14.5">never padded to the</text>
+<text x="1422" y="396" fill="#94a3b8" font-size="14.5">target</text>
+<text x="1422" y="424" fill="#34d399" font-size="13" font-weight="700" letter-spacing="1.5">CODE</text>
+<path d="M260 345h36" stroke="#94a3b8" stroke-width="2"/><path d="M291 340l5 5-5 5" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="300" y="460" width="1250" height="120" rx="16" fill="#1a212b" stroke="#2f3a49"/>
+<text x="324" y="494" fill="#e6edf3" font-size="17" font-weight="700">Job sources</text>
+<text x="324" y="522" fill="#94a3b8" font-size="15">Remotive and Arbeitnow (no key) · Greenhouse, Lever, Ashby career pages via JOB_BOARDS · USAJOBS and Adzuna (free keys)</text>
+<text x="324" y="552" fill="#94a3b8" font-size="15">Posting text is wrapped as untrusted data, so “ignore previous instructions” in a listing is flagged, not obeyed.</text>
+<rect x="60" y="620" width="480" height="250" rx="18" fill="#11161d" stroke="#2f3a49"/>
+<text x="84" y="660" fill="#e6edf3" font-size="21" font-weight="700">Guardrails on every run</text>
+<circle cx="90" cy="693" r="5" fill="#38e8ff"/><text x="106" y="698" fill="#cbd5e1" font-size="16">Budget cap: $1.50, 400k tokens, 300 s</text>
+<circle cx="90" cy="727" r="5" fill="#38e8ff"/><text x="106" y="732" fill="#cbd5e1" font-size="16">Checked before every model call</text>
+<circle cx="90" cy="761" r="5" fill="#38e8ff"/><text x="106" y="766" fill="#cbd5e1" font-size="16">One search at a time; cancellable</text>
+<circle cx="90" cy="795" r="5" fill="#38e8ff"/><text x="106" y="800" fill="#cbd5e1" font-size="16">Schema-validated model output only</text>
+<circle cx="90" cy="829" r="5" fill="#38e8ff"/><text x="106" y="834" fill="#cbd5e1" font-size="16">Local SQLite at ~/.job-bunny</text>
+<rect x="560" y="620" width="480" height="250" rx="18" fill="#11161d" stroke="#2f3a49"/>
+<text x="584" y="660" fill="#e6edf3" font-size="21" font-weight="700">Then: application drafts</text>
+<circle cx="590" cy="693" r="5" fill="#38e8ff"/><text x="606" y="698" fill="#cbd5e1" font-size="16">Cover letter, “why this job”, custom Qs</text>
+<circle cx="590" cy="727" r="5" fill="#38e8ff"/><text x="606" y="732" fill="#cbd5e1" font-size="16">Grounded only in your Profile</text>
+<circle cx="590" cy="761" r="5" fill="#fbbf24"/><text x="606" y="766" fill="#cbd5e1" font-size="16">Gaps marked [NEEDS INFO], never invented</text>
+<circle cx="590" cy="795" r="5" fill="#38e8ff"/><text x="606" y="800" fill="#cbd5e1" font-size="16">Editable; you approve each draft</text>
+<circle cx="590" cy="829" r="5" fill="#34d399"/><text x="606" y="834" fill="#cbd5e1" font-size="16">Nothing is ever submitted for you</text>
+<rect x="1060" y="620" width="490" height="250" rx="18" fill="#11161d" stroke="#2f3a49"/>
+<text x="1084" y="660" fill="#e6edf3" font-size="21" font-weight="700">Verified vs not yet</text>
+<circle cx="1090" cy="693" r="5" fill="#34d399"/><text x="1106" y="698" fill="#cbd5e1" font-size="16">20/20 tests pass (Vitest)</text>
+<circle cx="1090" cy="727" r="5" fill="#34d399"/><text x="1106" y="732" fill="#cbd5e1" font-size="16">Full UI flow run in demo mode (Playwright)</text>
+<circle cx="1090" cy="761" r="5" fill="#34d399"/><text x="1106" y="766" fill="#cbd5e1" font-size="16">MCP server lists 10 tools over stdio</text>
+<circle cx="1090" cy="795" r="5" fill="#fbbf24"/><text x="1106" y="800" fill="#cbd5e1" font-size="16">Not yet run: live Claude API + job boards</text>
+<circle cx="1090" cy="829" r="5" fill="#fbbf24"/><text x="1106" y="834" fill="#cbd5e1" font-size="16">Not yet compiled: Tauri desktop shell</text>
+<text x="60" y="930" fill="#94a3b8" font-size="14">Source: github.com/TylerCannoli/job-bunny (branch handoff/beyond-the-build), checked against server/src/ai/orchestrator.ts, config.ts, verify.ts, applications.ts. Demo-mode evidence: Dec 12, 2026.</text>
+<text x="60" y="956" fill="#94a3b8" font-size="14">Cost per real search is an unmeasured estimate ($0.40–$1.00), so it is not shown as a fact here.</text>
+</svg>

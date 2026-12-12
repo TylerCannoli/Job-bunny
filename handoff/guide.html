@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job Bunny: Getting Started Guide</title>
+<style>
+:root{--ink:#11161d;--mut:#4a5568;--line:#d6dde6;--cyan:#0ea5c6;--cy2:#38e8ff;--soft:#eef6f8;--warn:#fff7e0;--warnb:#f2c14e}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:15.5px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:860px;margin:auto;padding:40px 28px 70px}
+header.cover{background:#0b0f14;color:#e6edf3;padding:46px 28px 38px}
+header.cover .in{max-width:860px;margin:auto;display:flex;gap:28px;align-items:center}
+header.cover img{width:200px;border-radius:14px}
+.kicker{color:var(--cy2);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:36px;line-height:1.1;margin:8px 0 10px;letter-spacing:-.02em}
+h2{font-size:24px;margin:42px 0 8px;padding-top:12px;border-top:2px solid var(--ink)}
+h3{font-size:17px;margin:26px 0 6px}
+p{margin:0 0 10px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+code{background:#eef1f5;border-radius:5px;padding:1px 5px}
+pre{background:#0b0f14;color:#e6edf3;border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.meta div{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px}.meta b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps>li{counter-increment:s;position:relative;padding:0 0 4px 46px;margin:14px 0}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+.expect{background:var(--soft);border-left:4px solid var(--cyan);padding:7px 12px;border-radius:0 8px 8px 0;margin:8px 0;font-size:14.5px}
+.expect b{color:#0b6d84}
+.note{background:var(--warn);border-left:4px solid var(--warnb);padding:8px 12px;border-radius:0 8px 8px 0;margin:10px 0;font-size:14.5px}
+figure{margin:12px 0 6px}
+figure img{max-width:100%;border:1px solid var(--line);border-radius:10px;display:block}
+figure.narrow img{max-width:360px}
+figcaption{font-size:13px;color:var(--mut);margin-top:5px}
+.callouts{font-size:13.5px;margin:6px 0 0;padding-left:20px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:8px}
+th{background:#0b0f14;color:#fff;font-weight:600}
+.toc{columns:2;font-size:14.5px}.toc a{color:var(--ink)}
+.src{font-size:12.5px;color:var(--mut)}
+@media(max-width:700px){header.cover .in{flex-direction:column;align-items:flex-start}.meta{grid-template-columns:1fr}.toc{columns:1}}
+@media print{
+  @page{size:Letter;margin:15mm 14mm}
+  body{font-size:10.5pt}
+  header.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  pre,th,ol.steps>li::before,.expect,.note,.meta div,code{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h2{break-after:avoid;page-break-after:avoid}
+  h3{break-after:avoid}
+  figure,.expect,.note,pre,tr{break-inside:avoid}
+  figure img{max-height:92mm;width:auto;max-width:100%}
+  figure.narrow img{max-height:70mm}
+  h2{margin-top:18px}
+  .wrap{padding:0}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<header class="cover"><div class="in">
+  <img src="screenshots/04-widget-search-done-crop.png" alt="Job Bunny widget with both ears up saying Done! 8 verified jobs ready">
+  <div>
+    <div class="kicker">Getting started · Job Bunny v0.1</div>
+    <h1>Find your first jobs with Job Bunny and draft an application</h1>
+    <p style="color:#b8c4d2;margin:0">This guide takes about 20 minutes and needs no API key. Every screenshot is from the real app, captured on Dec 12, 2026, in demo mode with sample listings.</p>
+  </div>
+</div></header>
+<div class="wrap">
+
+<div class="meta">
+  <div><b>Who this is for</b>A student or developer who wants to try Job Bunny for their own job search</div>
+  <div><b>You'll finish with</b>A scored job list, an approved cover-letter draft, and one job marked "applied"</div>
+  <div><b>Version tested</b>Branch <code>handoff/beyond-the-build</code> (v0.1 plus a greeting fix)</div>
+</div>
+
+<p><b>What Job Bunny is.</b> Job Bunny is a small robot rabbit that runs on your computer. You tell him what jobs you want. He searches job sources, throws out duplicates and dead links, scores what's left, and shows you a short list. He can draft cover letters and answers to application questions, using <i>only</i> what's in your profile. He never applies to anything for you.</p>
+<p><b>Demo mode vs. live mode.</b> Without an Anthropic API key, Bunny runs in <b>demo mode</b>. The whole app works, but the "AI" answers are placeholders and the jobs are labelled sample listings. Everything in this guide uses demo mode. The last section covers adding a key.</p>
+
+<div class="toc">
+<ol>
+<li><a href="#prereq">Before you start</a></li>
+<li><a href="#setup">Install and start Job Bunny</a></li>
+<li><a href="#meet">Meet Bunny and ask for jobs</a></li>
+<li><a href="#review">Review the jobs</a></li>
+<li><a href="#draft">Draft and approve a cover letter</a></li>
+<li><a href="#track">Track it and check Bunny's work</a></li>
+<li><a href="#live">Going live with a real API key</a></li>
+<li><a href="#trouble">Troubleshooting and FAQ</a></li>
+</ol>
+</div>
+
+<h2 id="prereq">1. Before you start</h2>
+<table>
+<tr><th>You need</th><th>How to check</th></tr>
+<tr><td>Node.js 20 or newer (tested with 22.23)</td><td><code>node -v</code> prints v20 or higher</td></tr>
+<tr><td>Git</td><td><code>git --version</code></td></tr>
+<tr><td>Python 3 (only for the sample career-page helper in step 2.4)</td><td><code>python3 --version</code></td></tr>
+<tr><td>A modern browser (Chrome, Edge, Firefox)</td><td>Ports 1420 and 4747 must be free</td></tr>
+<tr><td>A C/C++ build toolchain, in case <code>better-sqlite3</code> has to compile</td><td>macOS: Xcode Command Line Tools. Windows: Visual Studio Build Tools.</td></tr>
+</table>
+<p>You do <b>not</b> need an Anthropic API key, a job-board account, or Rust. Rust is only needed for the native desktop build, which is not covered here.</p>
+
+<h2 id="setup">2. Install and start Job Bunny</h2>
+<ol class="steps">
+<li><b>Get the code.</b>
+<pre>git clone https://github.com/TylerCannoli/job-bunny.git
+cd job-bunny
+git checkout handoff/beyond-the-build</pre>
+<div class="expect"><b>Expect:</b> a <code>job-bunny</code> folder containing <code>server/</code>, <code>desktop/</code> and <code>docs/</code>.</div></li>
+<li><b>Install dependencies.</b>
+<pre>npm install</pre>
+<div class="expect"><b>Expect:</b> it finishes without <code>npm error</code> lines. Warnings about funding or audits are fine. If it fails on <code>better-sqlite3</code>, see <a href="#trouble">Troubleshooting</a>.</div></li>
+<li><b>Run the tests</b> to confirm your install works.
+<pre>npm test</pre>
+<div class="expect"><b>Expect:</b> <code>Test Files 2 passed (2)</code> and <code>Tests 20 passed (20)</code>.</div></li>
+<li><b>Start the sample career pages</b> in a separate terminal. Demo listings link to stand-in career pages, and Bunny checks every link before showing a job. This helper answers those checks on your own machine, so demo mode works offline. Keep it running.
+<pre>python3 handoff/tools/sample-career-pages.py 8099</pre>
+<div class="expect"><b>Expect:</b> no output. It keeps running quietly. (Pages ending in <code>/dead</code> return "not found" on purpose, so you can watch Bunny drop a dead link.)</div></li>
+<li><b>Start Job Bunny in demo mode</b> (macOS or Linux):
+<pre>JOB_BUNNY_FIXTURE=1 JOB_BUNNY_FIXTURE_BASE=http://127.0.0.1:8099/jobs npm run dev</pre>
+<p><b>Windows PowerShell:</b> run <code>$env:JOB_BUNNY_FIXTURE="1"; $env:JOB_BUNNY_FIXTURE_BASE="http://127.0.0.1:8099/jobs"; npm run dev:server</code> in one terminal and <code>npm run dev:desktop</code> in another.</p>
+<div class="expect"><b>Expect:</b> a log line ending <code>Job Bunny server up (NO API KEY — running in mock AI mode)</code>, then <code>VITE … ready</code> with <code>Local: http://localhost:1420/</code>.</div>
+<p class="note"><b>Want a clean slate?</b> Your data lives in <code>~/.job-bunny/job-bunny.db</code>. To try the guide with an empty database, add <code>JOB_BUNNY_DATA_DIR=./demo-data</code> to the start command.</p></li>
+</ol>
+
+<h2 id="meet">3. Meet Bunny and ask for jobs</h2>
+<ol class="steps">
+<li><b>Open Bunny</b> at <code>http://localhost:1420/#/widget</code>. (In the desktop build this is a small floating window. In the browser it sits in the bottom-right corner.)
+<figure class="narrow"><img src="screenshots/01-first-greeting-crop.png" alt="Bunny saying: Oh hey, a new human! I'm Job Bunny. I find jobs; you take the credit."><figcaption>Screenshot 1. First visit: Bunny introduces himself. Later greetings depend on how long you've been away, and after a week or more his folded ear springs up.</figcaption></figure>
+<div class="expect"><b>Expect:</b> a speech bubble greeting. If instead it says <i>"I can't reach my brain (the local server)"</i>, the server isn't running. Go back to step 2.5.</div></li>
+<li><b>Click Bunny</b> to open the chat.
+<figure class="narrow"><img src="screenshots/02-chat-suggestions-annotated.png" alt="Chat panel above Bunny showing suggestion chips and a message box"><figcaption>Screenshot 2. The chat panel.</figcaption></figure>
+<ol class="callouts"><li>Suggestion chips. Click one to send it.</li><li>The message box. Type your own request here.</li></ol></li>
+<li><b>Ask for jobs.</b> Type <code>Find me 10 remote AI engineer jobs</code> and press <b>Send</b>.
+<figure class="narrow"><img src="screenshots/03-chat-search-started.png" alt="Chat showing the request and Bunny's reply: On it. Hunting for 10 remote ai engineer jobs. Ears up."><figcaption>Screenshot 3. Bunny confirms and starts searching. Common commands like this are matched in code, so they're instant and cost nothing even with a real API key.</figcaption></figure>
+<div class="expect"><b>Expect:</b> the reply <i>"On it. Hunting for 10 … jobs. Ears up."</i> A demo search takes a few seconds.</div></li>
+<li><b>Close the chat</b> (the × at its top right) to see the result.
+<figure class="narrow"><img src="screenshots/04-widget-search-done-crop.png" alt="Bunny with both ears up saying: Done! 8 verified jobs ready. Click here to see them."><figcaption>Screenshot 4. You asked for 10 and got 8. One sample listing was a duplicate and one had a dead link. Bunny never pads the list with unverified jobs.</figcaption></figure>
+<p class="note"><b>Heads up:</b> while the chat panel is open, the "Done!" message doesn't appear inside it. Close the chat to see the bubble. This is a known issue.</p></li>
+<li><b>Click the speech bubble</b> to open the dashboard. You can also open <code>http://localhost:1420/#/dashboard</code> directly.</li>
+</ol>
+
+<h2 id="review">4. Review the jobs</h2>
+<ol class="steps">
+<li><b>Read the New jobs list.</b>
+<figure><img src="screenshots/05-dashboard-new-jobs-annotated.png" alt="Dashboard listing sample jobs with match scores and action buttons"><figcaption>Screenshot 5. The dashboard's New jobs tab.</figcaption></figure>
+<ol class="callouts">
+<li><b>Find 10 Jobs</b> runs another search without using chat.</li>
+<li><b>Match score</b> (0–100). In demo mode the scores just follow list position (95, 90, 85 …) and mean nothing. With a real key, Opus scores each job against your profile.</li>
+<li><b>✓ link verified</b>: Bunny confirmed the application link loads.</li>
+<li><b>Apply ↗</b> opens the posting. <b>Save</b>, <b>Applied</b> and <b>Dismiss</b> move the job between tabs.</li>
+</ol>
+<div class="expect"><b>Expect:</b> <b>New jobs (8)</b>, every title ending "(Sample)", and a "link verified" mark on each one. Use the <b>Best match</b> menu to sort by salary or recency.</div></li>
+<li><b>Open a job.</b> Click the title <b>Forward Deployed Engineer (Sample)</b>.
+<figure><img src="screenshots/06-job-detail.png" alt="Job detail page with Why Bunny recommended this, requirements, description and Application assistance"><figcaption>Screenshot 6. Job detail: why Bunny picked it, the requirements, the full description, and application tools at the bottom.</figcaption></figure></li>
+</ol>
+
+<h2 id="draft">5. Draft and approve a cover letter</h2>
+<ol class="steps">
+<li><b>Try drafting before you fill in a profile.</b> Under <b>Application assistance</b>, leave <b>Cover letter</b> selected and click <b>Draft answer</b>.
+<figure><img src="screenshots/07-draft-needs-info-annotated.png" alt="Draft card showing Bunny needs info from you and a NEEDS INFO placeholder"><figcaption>Screenshot 7. With an empty profile, Bunny refuses to invent anything.</figcaption></figure>
+<ol class="callouts"><li><b>Draft answer</b> creates an editable draft.</li><li>The amber box lists what Bunny needs from you. The draft text is a <code>[NEEDS INFO]</code> placeholder, not a made-up letter.</li></ol>
+<div class="expect"><b>Expect:</b> <i>"Bunny needs info from you (won't guess)"</i>. This is the guardrail working, not an error.</div></li>
+<li><b>Fill in your profile.</b> Click <b>Profile</b> in the left sidebar. Enter at least your name, headline, a summary, and your skills (comma-separated). You can also paste your résumé as plain text. Then click <b>Save profile</b>.
+<figure><img src="screenshots/08-profile-filled.png" alt="Profile form with name, headline, location, summary and skills filled in with sample data"><figcaption>Screenshot 8. The profile form, filled in with made-up sample data. Your profile is stored only on your computer, and it's sent to the Anthropic API only when you search or draft with a real key.</figcaption></figure>
+<div class="expect"><b>Expect:</b> the button briefly changes to <b>Saved ✓</b>.</div></li>
+<li><b>Draft again, edit, and approve.</b> Go back to the job (<b>New jobs</b> → the job title) and click <b>Draft answer</b> again. Click into the draft text and change it however you like, then click <b>Approve</b>.
+<figure><img src="screenshots/09-draft-approved-annotated.png" alt="A new cover-letter draft, edited and marked approved, above the earlier needs-info draft"><figcaption>Screenshot 9. The new draft sits above the earlier one.</figcaption></figure>
+<ol class="callouts"><li>The draft text is fully editable. Here, "Edited by me before approving." was typed in.</li><li><b>Approve</b> saves your edits and marks the draft approved. <b>Approve + reuse</b> also stores it as a reusable answer for future applications.</li><li>The label changes from "draft" to <b>approved</b>.</li></ol>
+<div class="expect"><b>Expect:</b> in demo mode the draft starts with "(mock draft) This is placeholder text…". With a real key, it would be a cover letter built from your profile. Use <b>Copy</b> to paste it into the employer's form. Bunny never submits anything for you.</div></li>
+</ol>
+
+<h2 id="track">6. Track it and check Bunny's work</h2>
+<ol class="steps">
+<li><b>Mark the job as applied.</b> At the top of the job page, click <b>Mark applied</b>.
+<figure><img src="screenshots/10-marked-applied.png" alt="Job detail now showing Status: Applied"><figcaption>Screenshot 10. The status line now reads <b>Status: Applied</b>.</figcaption></figure></li>
+<li><b>See your pipeline.</b> Click <b>Applied</b> in the sidebar.
+<figure><img src="screenshots/11-applied-tab.png" alt="Applied tab listing the Forward Deployed Engineer sample job"><figcaption>Screenshot 11. The job has moved from New jobs to Applied. The Saved and Dismissed / rejected tabs work the same way.</figcaption></figure></li>
+<li><b>Check what Bunny did.</b> Click <b>AI activity</b>.
+<figure><img src="screenshots/12-activity-log.png" alt="Activity log listing orchestrator, collector, worker, verifier and drafter steps"><figcaption>Screenshot 12. Every step of the search, newest first. Read it bottom-up: plan (orchestrator), fetch (collectors), normalise (workers), verify links ("8 verified, 1 dropped"), evaluate, persist, then your two drafts. The two "fetch failed" lines are live job boards that couldn't be reached from the test machine. The search carried on with the sample source.</figcaption></figure></li>
+<li><b>Check cost and history.</b> Click <b>Search history</b>.
+<figure><img src="screenshots/13-search-history.png" alt="Search history table showing one completed run with 9 new found, 8 saved, tokens and $0.000 cost"><figcaption>Screenshot 13. One row per search: what was asked, how many new jobs were found and saved, tokens used, and estimated cost. Demo runs always cost $0.</figcaption></figure></li>
+</ol>
+<p><b>You're done.</b> You ran a search, reviewed verified results, drafted and approved an application answer, and tracked the job.</p>
+
+<h2 id="live">7. Going live with a real API key (optional)</h2>
+<p class="note"><b>Not yet validated.</b> As of this guide, nobody has run Job Bunny against the live Claude API or live job boards. These steps come from the README and source code. Treat your first live run as a test.</p>
+<ol class="steps">
+<li>Copy the settings file: <code>cp server/.env.example server/.env</code>. Then set <code>ANTHROPIC_API_KEY=</code> to your key. The file is ignored by git, so the key won't be committed.</li>
+<li>Check the model names (<code>OPUS_MODEL</code>, <code>SONNET_MODEL</code>) and prices in that file. Each search is capped at <code>MAX_USD_PER_RUN=1.50</code> by default.</li>
+<li>Optional: add employer career pages, for example <code>JOB_BOARDS=greenhouse:&lt;company&gt;,lever:&lt;company&gt;</code>.</li>
+<li>Restart with <code>npm run dev</code>, without <code>JOB_BUNNY_FIXTURE</code>. The dashboard sidebar should show the two model names instead of "mock AI (no API key)". Settings &amp; integrations shows the provider, the budget and which job sources are active.</li>
+</ol>
+<figure><img src="screenshots/14-settings.png" alt="Settings page showing daily search toggle, AI configuration, MCP integration and data controls"><figcaption>Screenshot 14. Settings &amp; integrations: daily search, AI configuration (here: mock), the MCP setup line for Claude Desktop or Claude Code, the reduce-motion toggle, and data export or delete-all.</figcaption></figure>
+
+<h2 id="trouble">8. Troubleshooting and FAQ</h2>
+<table>
+<tr><th style="width:34%">Problem</th><th>Fix</th></tr>
+<tr><td><code>npm install</code> fails on <b>better-sqlite3</b> with <code>403 … node-v…-headers.tar.gz</code></td><td>Your network blocks nodejs.org, so node-gyp can't download Node headers. Point it at the headers that ship with Node: <code>npm_config_nodedir="$(dirname "$(dirname "$(which node)")")" npm install</code>. That path should contain <code>include/node</code>. This fixed the install during testing.</td></tr>
+<tr><td>Bunny says <i>"I can't reach my brain (the local server)"</i></td><td>The backend on port 4747 isn't running. Start it with <code>npm run dev:server</code> (with the same demo variables) and reload the page.</td></tr>
+<tr><td><code>Port 1420 is already in use</code></td><td>Another Vite app is running. Stop it. Job Bunny's UI must use 1420.</td></tr>
+<tr><td>A search finishes with <i>"nothing new passed verification"</i> or 0 jobs</td><td>Either (a) you already saw those sample jobs, because Bunny dedupes against history (start fresh with <code>JOB_BUNNY_DATA_DIR=./demo-data2</code>), or (b) the sample links couldn't be checked. Make sure the helper from step 2.4 is running and <code>JOB_BUNNY_FIXTURE_BASE</code> points to it.</td></tr>
+<tr><td><i>"A search is already running"</i></td><td>Only one search runs at a time. Wait, or click <b>Cancel</b> under the search button in the dashboard. A run interrupted by a restart is marked failed automatically.</td></tr>
+<tr><td>The irrelevant <i>Senior Accountant (Sample)</i> job is ranked #1</td><td>Expected in demo mode, where scores follow list position. A real API key is needed for meaningful scores and screening.</td></tr>
+<tr><td>The greeting is always <i>"Back already?"</i> even after days away</td><td>That was a bug in older versions (v0.1 before Dec 12, 2026). Use the <code>handoff/beyond-the-build</code> branch or later.</td></tr>
+<tr><td>Bunny keeps bouncing or glowing and it's distracting</td><td>Settings &amp; integrations → <b>Reduce motion</b>. He also follows your operating system's reduced-motion setting.</td></tr>
+</table>
+<h3>FAQ</h3>
+<p><b>Will Bunny apply to jobs for me?</b> No. He drafts text you can edit and copy. Submitting is always up to you.</p>
+<p><b>Where is my data, and how do I remove it?</b> Everything is in one SQLite file, <code>~/.job-bunny/job-bunny.db</code>. Settings → <b>Export everything (JSON)</b> downloads it. <b>Delete all data</b> erases your profile, jobs, drafts and history after a confirmation.</p>
+<p><b>Can I use Bunny from Claude Desktop or Claude Code?</b> Yes. Add the JSON line shown under Settings → Claude / MCP integration. A test MCP client listed all 10 tools, and they read the same database as the app.</p>
+<p><b>Can Bunny talk to Claude Duet?</b> No. No public API for messaging Duet was found, and Bunny says so if you ask. See <code>docs/DUET.md</code>.</p>
+
+<p class="src" style="margin-top:36px">How this guide was checked: every step was carried out in order against the running app on a fresh database. Screenshots were captured with Playwright browser automation. Validation used the sample-pages helper. The shorter README command (<code>JOB_BUNNY_FIXTURE=1 npm run dev</code>, with sample links on example.com) could not be validated from the test machine. The sample profile uses made-up data.</p>
+</div>
+</body>
+</html>

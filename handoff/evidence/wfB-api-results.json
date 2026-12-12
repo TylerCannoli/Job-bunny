@@ -1,0 +1,32 @@
+{
+ "jobs_before_repeat": 8,
+ "jobs_after_repeat": 9,
+ "sessions": [
+  {
+   "trigger": "manual",
+   "query": null,
+   "status": "completed",
+   "jobs_found": 2,
+   "jobs_verified": 1,
+   "input_tokens": 1265,
+   "output_tokens": 600,
+   "estimated_cost_usd": 0
+  },
+  {
+   "trigger": "manual",
+   "query": "remote ai engineer",
+   "status": "completed",
+   "jobs_found": 9,
+   "jobs_verified": 8,
+   "input_tokens": 2856,
+   "output_tokens": 800,
+   "estimated_cost_usd": 0
+  }
+ ],
+ "dead_link_job_saved": false,
+ "all_saved_jobs_verified": true,
+ "verifier_lines": [
+  "1 verified, 1 dropped (dead or unreachable)",
+  "8 verified, 1 dropped (dead or unreachable)"
+ ]
+}
